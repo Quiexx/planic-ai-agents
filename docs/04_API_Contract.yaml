@@ -1,0 +1,11 @@
+openapi: 3.0.3
+info:
+  title: Planic API (skeleton)
+  version: 0.1.0
+servers:
+  - url: http://localhost:3000
+paths: {}
+components:
+  schemas: {}
+x-rules:
+  - "⚠ Любые изменения требуют: запись в docs/QUESTIONS.md и ADR в docs/adr/"

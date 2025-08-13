@@ -1,0 +1,7 @@
+{
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "testMatch": ["**/?(*.)+(e2e-spec).[tj]s?(x)"],
+    "globals": { "ts-jest": { "tsconfig": "tsconfig.json" } }
+  }
+  
