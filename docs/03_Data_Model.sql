@@ -1,4 +1,4 @@
--- Planic DB Schema (skeleton) v2
+-- Planic DB Schema (skeleton)
 -- ⚠ Любые изменения требуют запись в docs/QUESTIONS.md и ADR в docs/adr/
 
 BEGIN;
