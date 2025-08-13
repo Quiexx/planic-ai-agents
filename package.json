@@ -10,7 +10,8 @@
     "test": "npm -w back run test && npm -w front run test",
     "lint": "npm -w back run lint && npm -w front run lint",
     "prepare": "husky",
-    "precommit:guard": "node scripts/precommit-guard.cjs"
+    "precommit:guard": "node scripts/precommit-guard.cjs",
+    "lint": "npm -w back run lint && npm -w front run lint"
   },
   "devDependencies": {
     "husky": "^9.0.0"
