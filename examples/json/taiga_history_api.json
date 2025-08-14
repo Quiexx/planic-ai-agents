@@ -1,0 +1,653 @@
+[
+    {
+        "id": "145f7896-4cfd-11f0-8ab1-0242ac120007",
+        "user": {
+            "pk": 35,
+            "username": "alvov",
+            "name": "Andrey Lvov",
+            "photo": "https://taiga.7bits.it/media/user/9/3/e/2/1ae1f56cc05793d92b0285c979eec0f36c9d7ab4009253ee61a4a155fffd/msg427592297-123653.jpg.80x80_q85_crop.jpg?token=aJxZuA%3AG65-xgRIl8vCxnNxRGrlKFh9L-0o9WzmAtBOFvHhYMtFjpNFktoYLf4-secEAZB8edewQ30NMLG1Vny5L50KhQ",
+            "is_active": true,
+            "gravatar_id": "c7eca04627e83d73f3160ffd83944b39"
+        },
+        "created_at": "2025-06-19T11:03:50.072Z",
+        "type": 1,
+        "key": "userstories.userstory:16023",
+        "diff": {
+            "custom_attributes": [
+                [
+                    {
+                        "id": 38,
+                        "name": "estimated_hours_min",
+                        "type": "number",
+                        "value": 0
+                    },
+                    {
+                        "id": 39,
+                        "name": "estimated_hours_max",
+                        "type": "number",
+                        "value": 0
+                    },
+                    {
+                        "id": 45,
+                        "name": "start_date",
+                        "type": "date",
+                        "value": ""
+                    },
+                    {
+                        "id": 46,
+                        "name": "finish_date",
+                        "type": "date",
+                        "value": "2025-06-16"
+                    }
+                ],
+                [
+                    {
+                        "id": 38,
+                        "name": "estimated_hours_min",
+                        "type": "number",
+                        "value": 0
+                    },
+                    {
+                        "id": 39,
+                        "name": "estimated_hours_max",
+                        "type": "number",
+                        "value": 0
+                    },
+                    {
+                        "id": 45,
+                        "name": "start_date",
+                        "type": "date",
+                        "value": ""
+                    },
+                    {
+                        "id": 46,
+                        "name": "finish_date",
+                        "type": "date",
+                        "value": ""
+                    }
+                ]
+            ]
+        },
+        "snapshot": null,
+        "values": {
+            "users": {}
+        },
+        "values_diff": {
+            "custom_attributes": {
+                "new": [],
+                "changed": [
+                    {
+                        "name": "finish_date",
+                        "type": "date",
+                        "changes": {
+                            "value": [
+                                "2025-06-16",
+                                ""
+                            ]
+                        },
+                        "value_diff": "<del style=\"background:#ffe6e6;\">2025-06-16</del>"
+                    }
+                ],
+                "deleted": []
+            }
+        },
+        "comment": "",
+        "comment_html": "",
+        "delete_comment_date": null,
+        "delete_comment_user": null,
+        "edit_comment_date": null,
+        "is_hidden": false,
+        "is_snapshot": false
+    },
+    {
+        "id": "11af0954-4cfd-11f0-b5e8-0242ac120007",
+        "user": {
+            "pk": 35,
+            "username": "alvov",
+            "name": "Andrey Lvov",
+            "photo": "https://taiga.7bits.it/media/user/9/3/e/2/1ae1f56cc05793d92b0285c979eec0f36c9d7ab4009253ee61a4a155fffd/msg427592297-123653.jpg.80x80_q85_crop.jpg?token=aJxZuA%3AG65-xgRIl8vCxnNxRGrlKFh9L-0o9WzmAtBOFvHhYMtFjpNFktoYLf4-secEAZB8edewQ30NMLG1Vny5L50KhQ",
+            "is_active": true,
+            "gravatar_id": "c7eca04627e83d73f3160ffd83944b39"
+        },
+        "created_at": "2025-06-19T11:03:45.560Z",
+        "type": 1,
+        "key": "userstories.userstory:16023",
+        "diff": {
+            "custom_attributes": [
+                [
+                    {
+                        "id": 38,
+                        "name": "estimated_hours_min",
+                        "type": "number",
+                        "value": 0
+                    },
+                    {
+                        "id": 39,
+                        "name": "estimated_hours_max",
+                        "type": "number",
+                        "value": 0
+                    },
+                    {
+                        "id": 45,
+                        "name": "start_date",
+                        "type": "date",
+                        "value": "2025-06-03"
+                    },
+                    {
+                        "id": 46,
+                        "name": "finish_date",
+                        "type": "date",
+                        "value": "2025-06-16"
+                    }
+                ],
+                [
+                    {
+                        "id": 38,
+                        "name": "estimated_hours_min",
+                        "type": "number",
+                        "value": 0
+                    },
+                    {
+                        "id": 39,
+                        "name": "estimated_hours_max",
+                        "type": "number",
+                        "value": 0
+                    },
+                    {
+                        "id": 45,
+                        "name": "start_date",
+                        "type": "date",
+                        "value": ""
+                    },
+                    {
+                        "id": 46,
+                        "name": "finish_date",
+                        "type": "date",
+                        "value": "2025-06-16"
+                    }
+                ]
+            ]
+        },
+        "snapshot": null,
+        "values": {
+            "users": {}
+        },
+        "values_diff": {
+            "custom_attributes": {
+                "new": [],
+                "changed": [
+                    {
+                        "name": "start_date",
+                        "type": "date",
+                        "changes": {
+                            "value": [
+                                "2025-06-03",
+                                ""
+                            ]
+                        },
+                        "value_diff": "<del style=\"background:#ffe6e6;\">2025-06-03</del>"
+                    }
+                ],
+                "deleted": []
+            }
+        },
+        "comment": "",
+        "comment_html": "",
+        "delete_comment_date": null,
+        "delete_comment_user": null,
+        "edit_comment_date": null,
+        "is_hidden": false,
+        "is_snapshot": false
+    },
+    {
+        "id": "259fa00a-4cfc-11f0-b5e8-0242ac120007",
+        "user": {
+            "pk": 35,
+            "username": "alvov",
+            "name": "Andrey Lvov",
+            "photo": "https://taiga.7bits.it/media/user/9/3/e/2/1ae1f56cc05793d92b0285c979eec0f36c9d7ab4009253ee61a4a155fffd/msg427592297-123653.jpg.80x80_q85_crop.jpg?token=aJxZuA%3AG65-xgRIl8vCxnNxRGrlKFh9L-0o9WzmAtBOFvHhYMtFjpNFktoYLf4-secEAZB8edewQ30NMLG1Vny5L50KhQ",
+            "is_active": true,
+            "gravatar_id": "c7eca04627e83d73f3160ffd83944b39"
+        },
+        "created_at": "2025-06-19T10:57:09.517Z",
+        "type": 1,
+        "key": "userstories.userstory:16023",
+        "diff": {
+            "custom_attributes": [
+                [
+                    {
+                        "id": 38,
+                        "name": "estimated_hours_min",
+                        "type": "number",
+                        "value": 0
+                    },
+                    {
+                        "id": 39,
+                        "name": "estimated_hours_max",
+                        "type": "number",
+                        "value": 0
+                    },
+                    {
+                        "id": 45,
+                        "name": "start_date",
+                        "type": "date",
+                        "value": "2025-06-03"
+                    }
+                ],
+                [
+                    {
+                        "id": 38,
+                        "name": "estimated_hours_min",
+                        "type": "number",
+                        "value": 0
+                    },
+                    {
+                        "id": 39,
+                        "name": "estimated_hours_max",
+                        "type": "number",
+                        "value": 0
+                    },
+                    {
+                        "id": 45,
+                        "name": "start_date",
+                        "type": "date",
+                        "value": "2025-06-03"
+                    },
+                    {
+                        "id": 46,
+                        "name": "finish_date",
+                        "type": "date",
+                        "value": "2025-06-16"
+                    }
+                ]
+            ]
+        },
+        "snapshot": null,
+        "values": {
+            "users": {}
+        },
+        "values_diff": {
+            "custom_attributes": {
+                "new": [
+                    {
+                        "id": 46,
+                        "name": "finish_date",
+                        "type": "date",
+                        "value": "2025-06-16",
+                        "value_diff": "<ins style=\"background:#e6ffe6;\">2025-06-16</ins>"
+                    }
+                ],
+                "changed": [],
+                "deleted": []
+            }
+        },
+        "comment": "",
+        "comment_html": "",
+        "delete_comment_date": null,
+        "delete_comment_user": null,
+        "edit_comment_date": null,
+        "is_hidden": false,
+        "is_snapshot": false
+    },
+    {
+        "id": "24c082ee-4cfc-11f0-b5e8-0242ac120007",
+        "user": {
+            "pk": 35,
+            "username": "alvov",
+            "name": "Andrey Lvov",
+            "photo": "https://taiga.7bits.it/media/user/9/3/e/2/1ae1f56cc05793d92b0285c979eec0f36c9d7ab4009253ee61a4a155fffd/msg427592297-123653.jpg.80x80_q85_crop.jpg?token=aJxZuA%3AG65-xgRIl8vCxnNxRGrlKFh9L-0o9WzmAtBOFvHhYMtFjpNFktoYLf4-secEAZB8edewQ30NMLG1Vny5L50KhQ",
+            "is_active": true,
+            "gravatar_id": "c7eca04627e83d73f3160ffd83944b39"
+        },
+        "created_at": "2025-06-19T10:57:08.055Z",
+        "type": 1,
+        "key": "userstories.userstory:16023",
+        "diff": {
+            "custom_attributes": [
+                [
+                    {
+                        "id": 38,
+                        "name": "estimated_hours_min",
+                        "type": "number",
+                        "value": 0.0
+                    },
+                    {
+                        "id": 39,
+                        "name": "estimated_hours_max",
+                        "type": "number",
+                        "value": 0.0
+                    }
+                ],
+                [
+                    {
+                        "id": 38,
+                        "name": "estimated_hours_min",
+                        "type": "number",
+                        "value": 0
+                    },
+                    {
+                        "id": 39,
+                        "name": "estimated_hours_max",
+                        "type": "number",
+                        "value": 0
+                    },
+                    {
+                        "id": 45,
+                        "name": "start_date",
+                        "type": "date",
+                        "value": "2025-06-03"
+                    }
+                ]
+            ]
+        },
+        "snapshot": null,
+        "values": {
+            "users": {}
+        },
+        "values_diff": {
+            "custom_attributes": {
+                "new": [
+                    {
+                        "id": 45,
+                        "name": "start_date",
+                        "type": "date",
+                        "value": "2025-06-03",
+                        "value_diff": "<ins style=\"background:#e6ffe6;\">2025-06-03</ins>"
+                    }
+                ],
+                "changed": [],
+                "deleted": []
+            }
+        },
+        "comment": "",
+        "comment_html": "",
+        "delete_comment_date": null,
+        "delete_comment_user": null,
+        "edit_comment_date": null,
+        "is_hidden": false,
+        "is_snapshot": false
+    },
+    {
+        "id": "7a312c9e-4a84-11f0-b5e8-0242ac120007",
+        "user": {
+            "pk": 35,
+            "username": "alvov",
+            "name": "Andrey Lvov",
+            "photo": "https://taiga.7bits.it/media/user/9/3/e/2/1ae1f56cc05793d92b0285c979eec0f36c9d7ab4009253ee61a4a155fffd/msg427592297-123653.jpg.80x80_q85_crop.jpg?token=aJxZuA%3AG65-xgRIl8vCxnNxRGrlKFh9L-0o9WzmAtBOFvHhYMtFjpNFktoYLf4-secEAZB8edewQ30NMLG1Vny5L50KhQ",
+            "is_active": true,
+            "gravatar_id": "c7eca04627e83d73f3160ffd83944b39"
+        },
+        "created_at": "2025-06-16T07:35:29.466Z",
+        "type": 1,
+        "key": "userstories.userstory:16023",
+        "diff": {
+            "status": [
+                589,
+                591
+            ],
+            "is_closed": [
+                false,
+                true
+            ],
+            "finish_date": [
+                "None",
+                "2025-06-16 07:35:26.818855+00:00"
+            ],
+            "kanban_order": [
+                1749613103609963,
+                1750059329418161
+            ]
+        },
+        "snapshot": null,
+        "values": {
+            "users": {},
+            "status": {
+                "589": "Testing",
+                "591": "Done"
+            }
+        },
+        "values_diff": {
+            "status": [
+                "Testing",
+                "Done"
+            ],
+            "is_closed": [
+                false,
+                true
+            ],
+            "finish_date": [
+                "None",
+                "2025-06-16 07:35:26.818855+00:00"
+            ],
+            "kanban_order": [
+                1749613103609963,
+                1750059329418161
+            ]
+        },
+        "comment": "",
+        "comment_html": "",
+        "delete_comment_date": null,
+        "delete_comment_user": null,
+        "edit_comment_date": null,
+        "is_hidden": false,
+        "is_snapshot": false
+    },
+    {
+        "id": "86e2d194-4675-11f0-b5e8-0242ac120007",
+        "user": {
+            "pk": 35,
+            "username": "alvov",
+            "name": "Andrey Lvov",
+            "photo": "https://taiga.7bits.it/media/user/9/3/e/2/1ae1f56cc05793d92b0285c979eec0f36c9d7ab4009253ee61a4a155fffd/msg427592297-123653.jpg.80x80_q85_crop.jpg?token=aJxZuA%3AG65-xgRIl8vCxnNxRGrlKFh9L-0o9WzmAtBOFvHhYMtFjpNFktoYLf4-secEAZB8edewQ30NMLG1Vny5L50KhQ",
+            "is_active": true,
+            "gravatar_id": "c7eca04627e83d73f3160ffd83944b39"
+        },
+        "created_at": "2025-06-11T03:38:23.661Z",
+        "type": 1,
+        "key": "userstories.userstory:16023",
+        "diff": {
+            "status": [
+                587,
+                589
+            ],
+            "kanban_order": [
+                1748922502438167,
+                1749613103609963
+            ]
+        },
+        "snapshot": null,
+        "values": {
+            "users": {},
+            "status": {
+                "587": "Developing",
+                "589": "Testing"
+            }
+        },
+        "values_diff": {
+            "status": [
+                "Developing",
+                "Testing"
+            ],
+            "kanban_order": [
+                1748922502438167,
+                1749613103609963
+            ]
+        },
+        "comment": "",
+        "comment_html": "",
+        "delete_comment_date": null,
+        "delete_comment_user": null,
+        "edit_comment_date": null,
+        "is_hidden": false,
+        "is_snapshot": false
+    },
+    {
+        "id": "988212dc-402d-11f0-ad54-0242ac120009",
+        "user": {
+            "pk": 35,
+            "username": "alvov",
+            "name": "Andrey Lvov",
+            "photo": "https://taiga.7bits.it/media/user/9/3/e/2/1ae1f56cc05793d92b0285c979eec0f36c9d7ab4009253ee61a4a155fffd/msg427592297-123653.jpg.80x80_q85_crop.jpg?token=aJxZuA%3AG65-xgRIl8vCxnNxRGrlKFh9L-0o9WzmAtBOFvHhYMtFjpNFktoYLf4-secEAZB8edewQ30NMLG1Vny5L50KhQ",
+            "is_active": true,
+            "gravatar_id": "c7eca04627e83d73f3160ffd83944b39"
+        },
+        "created_at": "2025-06-03T03:48:22.485Z",
+        "type": 1,
+        "key": "userstories.userstory:16023",
+        "diff": {
+            "status": [
+                584,
+                587
+            ],
+            "kanban_order": [
+                1748870088074208,
+                1748922502438167
+            ]
+        },
+        "snapshot": null,
+        "values": {
+            "users": {},
+            "status": {
+                "584": "To do",
+                "587": "Developing"
+            }
+        },
+        "values_diff": {
+            "status": [
+                "To do",
+                "Developing"
+            ],
+            "kanban_order": [
+                1748870088074208,
+                1748922502438167
+            ]
+        },
+        "comment": "",
+        "comment_html": "",
+        "delete_comment_date": null,
+        "delete_comment_user": null,
+        "edit_comment_date": null,
+        "is_hidden": false,
+        "is_snapshot": false
+    },
+    {
+        "id": "dace75dc-402c-11f0-8c6c-0242ac120005",
+        "user": {
+            "pk": 35,
+            "username": "alvov",
+            "name": "Andrey Lvov",
+            "photo": "https://taiga.7bits.it/media/user/9/3/e/2/1ae1f56cc05793d92b0285c979eec0f36c9d7ab4009253ee61a4a155fffd/msg427592297-123653.jpg.80x80_q85_crop.jpg?token=aJxZuA%3AG65-xgRIl8vCxnNxRGrlKFh9L-0o9WzmAtBOFvHhYMtFjpNFktoYLf4-secEAZB8edewQ30NMLG1Vny5L50KhQ",
+            "is_active": true,
+            "gravatar_id": "c7eca04627e83d73f3160ffd83944b39"
+        },
+        "created_at": "2025-06-03T03:43:04.218Z",
+        "type": 1,
+        "key": "userstories.userstory:16023",
+        "diff": {
+            "milestone": [
+                null,
+                545
+            ],
+            "sprint_order": [
+                1748870088053467,
+                1
+            ]
+        },
+        "snapshot": null,
+        "values": {
+            "users": {},
+            "milestone": {
+                "545": "\u0421\u043f\u0440\u0438\u043d\u0442 02.06 - 15.06"
+            }
+        },
+        "values_diff": {
+            "milestone": [
+                null,
+                "\u0421\u043f\u0440\u0438\u043d\u0442 02.06 - 15.06"
+            ],
+            "sprint_order": [
+                1748870088053467,
+                1
+            ]
+        },
+        "comment": "",
+        "comment_html": "",
+        "delete_comment_date": null,
+        "delete_comment_user": null,
+        "edit_comment_date": null,
+        "is_hidden": false,
+        "is_snapshot": false
+    },
+    {
+        "id": "8f748cee-3fb3-11f0-ad54-0242ac120009",
+        "user": {
+            "pk": 210,
+            "username": null,
+            "name": "Bipulse",
+            "photo": "https://taiga.7bits.it/media/user/8/4/3/2/eb89d0cd98f0ba892857633ce13318716c14a094e57230736a98a0a2b966/bipulse2.webp.80x80_q85_crop.png?token=aJxZuA%3AYucEOfOI5Ex07-gR1WKdWeuMZbnp4qhXzR1_PMD6Wdew0ut7XsPtfzUjzBI_swHI91T1NVj5FSYGRqd9w4D0tA",
+            "is_active": false,
+            "gravatar_id": "00e1738f6da065b4aa08d0eebbed0abc"
+        },
+        "created_at": "2025-06-02T13:14:48.696Z",
+        "type": 1,
+        "key": "userstories.userstory:16023",
+        "diff": {
+            "custom_attributes": [
+                [],
+                [
+                    {
+                        "id": 38,
+                        "name": "estimated_hours_min",
+                        "type": "number",
+                        "value": 0.0
+                    },
+                    {
+                        "id": 39,
+                        "name": "estimated_hours_max",
+                        "type": "number",
+                        "value": 0.0
+                    }
+                ]
+            ]
+        },
+        "snapshot": null,
+        "values": {
+            "users": {}
+        },
+        "values_diff": {
+            "custom_attributes": {
+                "new": [
+                    {
+                        "id": 38,
+                        "name": "estimated_hours_min",
+                        "type": "number",
+                        "value": 0.0,
+                        "value_diff": [
+                            null,
+                            0.0
+                        ]
+                    },
+                    {
+                        "id": 39,
+                        "name": "estimated_hours_max",
+                        "type": "number",
+                        "value": 0.0,
+                        "value_diff": [
+                            null,
+                            0.0
+                        ]
+                    }
+                ],
+                "changed": [],
+                "deleted": []
+            }
+        },
+        "comment": "",
+        "comment_html": "",
+        "delete_comment_date": null,
+        "delete_comment_user": null,
+        "edit_comment_date": null,
+        "is_hidden": false,
+        "is_snapshot": false
+    }
+]
