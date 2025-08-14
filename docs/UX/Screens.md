@@ -1,4 +1,8 @@
 # Экраны и состояния
-- /gantt: default / zoom / filter-empty / error
-- /resources: default / overallocated-warning
+- /: default (список проектов) / empty
+- /gantt: default / zoom / loading / empty / error
+- /resources: default / loading / error
 - /import: idle / preview / errors / success
+- /settings: general / integrations / reference
+- /global-settings: calendars / taiga-sync / performance
+- /project/new: form / success
