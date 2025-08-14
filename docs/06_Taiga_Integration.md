@@ -18,9 +18,13 @@
 - `blocked_by_refs|blocked by`
 Правила: см. SRS (устойчивое парсирование, auto delimiter `,`/`;`).
 
+## Хранение CSV URL-ов (per-project)
+- При создании проекта сохраняются: `epics_csv_url`, `userstories_csv_url`, `tasks_csv_url`.
+- При вызове `/projects/{projectId}/sync` по умолчанию используются сохранённые URL-ы; переданные в теле запроса URL-ы — опциональный оверрайд.
+
 ## REST история статусов
 - Аутентификация: `TAIGA_USERNAME`/`TAIGA_PASSWORD` → `/auth` → Bearer.
-- По объектам (tasks, userstories, epics) запрос истории.
-- Статус: `status|to|to_status` → `toLowerCase()`.
-- Дата: `created|date|change_date` (ISO). Берём first start/last finish.
-- Retry: 3× (500/1000/2000 мс), timeout 15с.
+- По объектам (tasks, userstories, epics) запрашивается полная история (без пагинации) `GET /api/v1/history/<entity>/<entity_id>`.
+- Статус: `status|to|to_status` → `toLowerCase()`; маппинг статусов на `start`/`finish` настраивается per-project в UI. Дефолт: (`Developing`,`In Progress`) → `start`, (`Done`) → `finish`.
+- Дата события: каноничное поле — `created_at` (синонимы: `created|date|change_date`). Берём first `start` и last `finish`.
+- Retry: 3× (500/1000/2000 мс), timeout 15с; расписание синка — не чаще 1 раза в час на проект + ручной запуск.

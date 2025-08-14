@@ -14,3 +14,18 @@
 - PG_HOST, PG_PORT, PG_DATABASE, PG_USER, PG_PASSWORD
 - WORKING_DAYS=[true,true,true,true,true,false,false]
 - TAIGA_BASE_URL, TAIGA_USERNAME, TAIGA_PASSWORD
+
+## Первичная настройка проекта
+1) Создать запись проекта через API `POST /projects` с полями:
+   - `name`, `hoursPerWeek` (по умолчанию 40), `workingDays` (7 булей Пн..Вс), `estimationCoefficient` (по умолчанию 1.5),
+   - `epicsCsvUrl`, `userstoriesCsvUrl`, `tasksCsvUrl` (ссылки выгрузок Taiga CSV).
+2) Выполнить `/projects/{projectId}/sync` — по умолчанию возьмёт сохранённые URL-ы из БД.
+3) Выполнить `/projects/{projectId}/recalc` при необходимости (если отключали auto `recalc`).
+
+## Пользователи и аутентификация
+- Таблица `users`: `id` (UUID/ULID строка), `login` (уникальный, Taiga login), `full_name`, `password_hash`.
+- Регистрация/вход не часть MVP UI, но модель готова. При импорте по `assigned_to` создаются «теневые» пользователи с `login` и пустым `password_hash`.
+
+## Отсутствия (ADR-008)
+- В UI задаются диапазоны дат отпуска/отсутствий (dateFrom/dateTo) с часами в день (по умолчанию полное отсутствие).
+- Хранение в БД по дням (`absences(user_id, day, hours)`), разворачивание диапазона выполняет сервис сохранения.

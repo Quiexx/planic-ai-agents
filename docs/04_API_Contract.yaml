@@ -1,11 +1,290 @@
 openapi: 3.0.3
 info:
-  title: Planic API (skeleton)
-  version: 0.1.0
+  title: Planic API (contract draft per ADR-001..008)
+  version: 0.3.0
 servers:
   - url: http://localhost:3000
-paths: {}
+paths:
+  /projects:
+    post:
+      summary: Create project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectCreateRequest'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+  /projects/{projectId}/sync:
+    post:
+      summary: Import CSV (from stored project URLs by default) and fetch Taiga history (idempotent), then optionally recalc
+      parameters:
+        - in: path
+          name: projectId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                epicsCsvUrl: { type: string, format: uri, description: 'Override stored project URL (optional)' }
+                userstoriesCsvUrl: { type: string, format: uri, description: 'Override stored project URL (optional)' }
+                tasksCsvUrl: { type: string, format: uri, description: 'Override stored project URL (optional)' }
+                recalc: { type: boolean, default: true }
+      responses:
+        '200':
+          description: Sync completed (partial success possible)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyncResult'
+        '207':
+          description: Partial success with warnings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyncResult'
+  /projects/{projectId}/recalc:
+    post:
+      summary: Recalculate plan and aggregates for a project
+      parameters:
+        - in: path
+          name: projectId
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Recalc completed }
+  /projects/{projectId}/gantt:
+    get:
+      summary: Query Gantt items within date range
+      parameters:
+        - in: path
+          name: projectId
+          required: true
+          schema: { type: string }
+        - in: query
+          name: from
+          schema: { type: string, format: date }
+        - in: query
+          name: to
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: Gantt items
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GanttResponse'
+  /projects/{projectId}/resources:
+    get:
+      summary: Query resource load within date range
+      parameters:
+        - in: path
+          name: projectId
+          required: true
+          schema: { type: string }
+        - in: query
+          name: from
+          schema: { type: string, format: date }
+        - in: query
+          name: to
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: Resource load
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourcesResponse'
+  /projects/{projectId}/absences:
+    get:
+      summary: List absences for a project (by user and date range)
+      parameters:
+        - in: path
+          name: projectId
+          required: true
+          schema: { type: string }
+        - in: query
+          name: userId
+          schema: { type: string }
+        - in: query
+          name: from
+          schema: { type: string, format: date }
+        - in: query
+          name: to
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: Absences
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Absence'
+    post:
+      summary: Create absences by range (expands to per-day records)
+      parameters:
+        - in: path
+          name: projectId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AbsenceRangeRequest'
+      responses:
+        '201':
+          description: Created
+    delete:
+      summary: Delete absences by range or by user/day
+      parameters:
+        - in: path
+          name: projectId
+          required: true
+          schema: { type: string }
+        - in: query
+          name: userId
+          required: true
+          schema: { type: string }
+        - in: query
+          name: from
+          schema: { type: string, format: date }
+        - in: query
+          name: to
+          schema: { type: string, format: date }
+        - in: query
+          name: day
+          schema: { type: string, format: date, description: 'If provided, deletes a single day' }
+      responses:
+        '204': { description: Deleted }
 components:
-  schemas: {}
+  schemas:
+    ProjectCreateRequest:
+      type: object
+      required: [name, epicsCsvUrl, userstoriesCsvUrl, tasksCsvUrl]
+      properties:
+        name: { type: string }
+        hoursPerWeek: { type: number, default: 40 }
+        workingDays:
+          type: array
+          items: { type: boolean }
+          minItems: 7
+          maxItems: 7
+        estimationCoefficient: { type: number, default: 1.5 }
+        epicsCsvUrl: { type: string, format: uri }
+        userstoriesCsvUrl: { type: string, format: uri }
+        tasksCsvUrl: { type: string, format: uri }
+    Project:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        hoursPerWeek: { type: number }
+        workingDays:
+          type: array
+          items: { type: boolean }
+          minItems: 7
+          maxItems: 7
+        estimationCoefficient: { type: number }
+        epicsCsvUrl: { type: string, format: uri }
+        userstoriesCsvUrl: { type: string, format: uri }
+        tasksCsvUrl: { type: string, format: uri }
+    Warning:
+      type: object
+      properties:
+        code: { type: string }
+        message: { type: string }
+        entityType: { type: string, enum: [epic, story, task] }
+        taigaId: { type: string }
+        ref: { type: string }
+        csvRow: { type: integer, minimum: 1 }
+        details: { type: object, additionalProperties: true }
+    SyncResult:
+      type: object
+      properties:
+        imported:
+          type: object
+          properties:
+            epics: { type: integer }
+            userstories: { type: integer }
+            tasks: { type: integer }
+        deleted:
+          type: object
+          properties:
+            epics: { type: integer }
+            userstories: { type: integer }
+            tasks: { type: integer }
+        warnings:
+          type: array
+          items:
+            $ref: '#/components/schemas/Warning'
+    GanttItem:
+      type: object
+      properties:
+        type: { type: string, enum: [epic, story, task] }
+        ref: { type: string }
+        subject: { type: string }
+        assigneeLogin: { type: string }
+        assigneeName: { type: string }
+        start: { type: string, format: date }
+        finish: { type: string, format: date }
+        bufferFinish: { type: string, format: date }
+    GanttResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/GanttItem'
+    ResourceCell:
+      type: object
+      properties:
+        day: { type: string, format: date }
+        optimisticHours: { type: number }
+        bufferHours: { type: number }
+    ResourceRow:
+      type: object
+      properties:
+        assigneeLogin: { type: string }
+        assigneeName: { type: string }
+        cells:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResourceCell'
+    ResourcesResponse:
+      type: object
+      properties:
+        rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResourceRow'
+    Absence:
+      type: object
+      properties:
+        userId: { type: string }
+        day: { type: string, format: date }
+        hours: { type: number }
+    AbsenceRangeRequest:
+      type: object
+      required: [userId, dateFrom, dateTo]
+      properties:
+        userId: { type: string }
+        dateFrom: { type: string, format: date }
+        dateTo: { type: string, format: date }
+        hoursPerDay: { type: number, description: 'Default = full absence per project daily hours' }
 x-rules:
   - "⚠ Любые изменения требуют: запись в docs/QUESTIONS.md и ADR в docs/adr/"
+  - "Partial success with warnings is allowed for /sync (see ADR-004)"
+  - "Recalc is full recomputation (see ADR-003)"
