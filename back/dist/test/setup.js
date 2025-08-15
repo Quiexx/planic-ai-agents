@@ -27,7 +27,7 @@ function parseBody(req) {
 }
 beforeAll(async () => {
     // Provide env for tests
-    process.env.DATABASE_URL = process.env.DATABASE_URL || 'postgres://user:pass@localhost:5432/planic_test';
+    process.env.DATABASE_URL = process.env.DATABASE_URL || 'postgres://user:pass@localhost:54329/planic_dev';
     if (server)
         return;
     const handler = async (req, res) => {

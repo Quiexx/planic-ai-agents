@@ -1,0 +1,27 @@
+import { DataSource } from 'typeorm';
+import { Initial1700000000000 } from '../../../db/migrations/1700000000000-initial';
+
+// PACK_1_IMPORT — DB indexes for projects list: search(name) and sort(created_at)
+
+describe('PACK_1_IMPORT — Projects DB indexes', () => {
+	it('has indexes on projects(name) and projects(created_at) for search/sort', async () => {
+		const url = process.env.DATABASE_URL;
+		if (!url) throw new Error('DATABASE_URL is not configured for integration tests');
+		const ds = new DataSource({ type: 'postgres', url, entities: [], synchronize: false, logging: false });
+		await ds.initialize();
+		try {
+			const runner = ds.createQueryRunner();
+			await runner.connect();
+			await new Initial1700000000000().up(runner);
+			await runner.release();
+			const indexExists = async (indexFqn: string) => {
+				const rows = await ds.query(`SELECT to_regclass($1) IS NOT NULL AS e`, [indexFqn]);
+				return rows?.[0]?.e === true;
+			};
+			expect(await indexExists('public.idx_projects_name')).toBe(true);
+			expect(await indexExists('public.idx_projects_created_at')).toBe(true);
+		} finally {
+			await ds.destroy();
+		}
+	});
+});

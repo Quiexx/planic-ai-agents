@@ -65,24 +65,34 @@ packs:
         deps: [SKEL-API-CONTRACT, SKEL-DB-SCHEMA]
         risks: ["нужны индексы для поиска", "валидация URL"]
         est_hours: 12
+        status: tests-red
         DoD:
           - Эндпоинты /projects(POST,GET) и /projects/{id}(GET,PUT) соответствуют OpenAPI
           - Пагинация подтверждена; поиск только по name; сортировка по name; направления asc/desc не требуются; unit+integration тесты
         artifacts:
           - API contract tests
           - DB indexes (projects name, created_at)
+        covered_scenarios:
+          - front (RTL): loading/empty/error/success; search+sort=name; pagination; a11y list/listitem; create button aria-label
+          - back unit: OpenAPI has GET/POST /projects, GET/PUT /projects/{id}; pagination fields
+          - back integration: idx_projects_name, idx_projects_created_at exist after migration
+          - back e2e: /projects 400 on bad POST; list pagination fields; get/put by id
       - id: FP1-CSV-IMPORT
         title: Sync CSV (epics/stories/tasks) с warnings и идемпотентностью
         areas: [back, db]
         deps: [FP1-PROJECTS-CRUD]
         risks: ["грязные данные CSV", "большие файлы", "синонимы колонок"]
         est_hours: 16
+        status: tests-red
         DoD:
           - Разбор CSV устойчив к разделителю ,/; и синонимам заголовков
           - upsert по taiga_id; warnings собираются и возвращаются
         artifacts:
           - examples/csv/*
           - warnings report fixture
+        covered_scenarios:
+          - front (RTL): Import flow idle/preview/errors/success; dropzone a11y; Apply posts /projects/{id}/sync
+          - back e2e: POST /projects/{id}/sync returns 207 with warnings shape on partial success
       - id: FP1-HISTORY-TAIGA
         title: История статусов Taiga с ретраями и маппингом статусов
         areas: [back]

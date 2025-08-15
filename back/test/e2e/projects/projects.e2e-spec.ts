@@ -1,0 +1,33 @@
+import request from 'supertest';
+
+// PACK_1_IMPORT — Projects CRUD E2E per OpenAPI
+
+describe('PACK_1_IMPORT — Projects CRUD (E2E)', () => {
+	const base = process.env.E2E_BASE_URL || 'http://localhost:3000';
+
+	it('POST /projects with invalid body returns 400 Error', async () => {
+		const res = await request(base).post('/projects').send({});
+		expect(res.status).toBe(400);
+		expect(res.body).toHaveProperty('code');
+	});
+
+	it('GET /projects supports pagination/search/sort', async () => {
+		const res = await request(base).get('/projects?search=Demo&page=2&size=10&sort=name');
+		expect(res.status).toBe(200);
+		expect(res.body).toHaveProperty('items');
+		expect(res.body).toHaveProperty('page', 2);
+		expect(res.body).toHaveProperty('size', 10);
+	});
+
+	it('GET /projects/{id} returns 200 with Project', async () => {
+		const res = await request(base).get('/projects/p1');
+		expect(res.status).toBe(200);
+		expect(res.body).toHaveProperty('id', 'p1');
+	});
+
+	it('PUT /projects/{id} updates and returns Project', async () => {
+		const res = await request(base).put('/projects/p1').send({ id: 'p1', name: 'Updated' });
+		expect(res.status).toBe(200);
+		expect(res.body).toHaveProperty('name', 'Updated');
+	});
+});
