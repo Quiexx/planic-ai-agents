@@ -1,0 +1,216 @@
+packs:
+  - id: PACK_0_SKELETON
+    title: Skeleton — каркас и контракты
+    goal: Базовый каркас, OpenAPI/DDL в CI, заглушки эндпоинтов, каркас UI
+    features:
+      - id: SKEL-API-CONTRACT
+        title: OpenAPI подключён к проверкам, унифицированная ошибка (стаб)
+        areas: [back]
+        deps: []
+        risks: ["рассинхрон UI↔API", "контрактные проверки ложно-падают"]
+        est_hours: 8
+        DoD:
+          - OpenAPI валидируется в CI; схемы ответов Error присутствуют во всех путях
+          - Контрактные тесты к основным эндпоинтам (стабы)
+        artifacts:
+          - docs/04_API_Contract.yaml
+          - back test stubs
+      - id: SKEL-DB-SCHEMA
+        title: Начальные миграции БД по DDL
+        areas: [back, db]
+        deps: []
+        risks: ["несоответствие типов NUMERIC/string в API", "миграции не обратимы"]
+        est_hours: 10
+        DoD:
+          - Миграции применяются на чистой БД; схемы совпадают с docs/03_Data_Model.sql
+          - Базовые фикстуры пользователей и проектов
+        artifacts:
+          - docs/03_Data_Model.sql
+          - migrations v1
+      - id: SKEL-FRONT-SCAFFOLD
+        title: Каркас страниц и навигации
+        areas: [front]
+        deps: []
+        risks: ["расхождение маршрутов с API", "перформанс виртуализации"]
+        est_hours: 6
+        DoD:
+          - Страницы открываются; состояния empty/loading/error заглушены
+          - Токены дизайна подключены; линтеры настроены
+        artifacts:
+          - front/src/pages/*
+
+  - id: PACK_1_IMPORT
+    title: FP1 — Проекты и импорт
+    goal: Создание проектов, идемпотентный Sync CSV и история Taiga
+    features:
+      - id: FP1-PROJECTS-CRUD
+        title: Create/List/Get/Update проектов с пагинацией/поиском
+        areas: [back, db, front]
+        deps: [SKEL-API-CONTRACT, SKEL-DB-SCHEMA]
+        risks: ["нужны индексы для поиска", "валидация URL"]
+        est_hours: 12
+        DoD:
+          - Эндпоинты /projects(POST,GET) и /projects/{id}(GET,PUT) соответствуют OpenAPI
+          - Пагинация подтверждена; поиск только по name; сортировка по name; направления asc/desc не требуются; unit+integration тесты
+        artifacts:
+          - API contract tests
+          - DB indexes (projects name, created_at)
+      - id: FP1-CSV-IMPORT
+        title: Sync CSV (epics/stories/tasks) с warnings и идемпотентностью
+        areas: [back, db]
+        deps: [FP1-PROJECTS-CRUD]
+        risks: ["грязные данные CSV", "большие файлы", "синонимы колонок"]
+        est_hours: 16
+        DoD:
+          - Разбор CSV устойчив к разделителю ,/; и синонимам заголовков
+          - upsert по taiga_id; warnings собираются и возвращаются
+        artifacts:
+          - examples/csv/*
+          - warnings report fixture
+      - id: FP1-HISTORY-TAIGA
+        title: История статусов Taiga с ретраями и маппингом статусов
+        areas: [back]
+        deps: [FP1-CSV-IMPORT]
+        risks: ["rate-limit", "нестабильность полей времени"]
+        est_hours: 14
+        DoD:
+          - 3× retry, timeout 15с; выбор first start / last finish по created_at
+          - Маппинг статусов per-project; unit/integration тесты
+        artifacts:
+          - history fetch tests
+
+  - id: PACK_2_PLANNING
+    title: FP2 — Планировщик и агрегаты
+    goal: Пересчёт плана по дням, абсенсы, агрегаты ресурсов
+    features:
+      - id: FP2-RECALC
+        title: Планировщик Recalc по правилам из docs/05_Planning_Engine.md
+        areas: [back, db]
+        deps: [FP1-CSV-IMPORT, FP1-HISTORY-TAIGA]
+        risks: ["краевые случаи буфера", "циклы зависимостей"]
+        est_hours: 20
+        DoD:
+          - Алгоритм покрыт unit-тестами на краевые случаи
+          - work_item_days наполняется детерминированно, идемпотентно
+        artifacts:
+          - planning unit tests
+          - work_item_days snapshot
+      - id: FP2-AGGREGATES
+        title: Агрегация в resource_days
+        areas: [back, db]
+        deps: [FP2-RECALC]
+        risks: ["точность суммирования", "перформанс большой матрицы"]
+        est_hours: 8
+        DoD:
+          - Корректная агрегация optimistic/buffer по пользователю/дню
+          - Интеграционные тесты с work_item_days
+        artifacts:
+          - aggregate tests
+      - id: FP2-ABSENCES
+        title: CRUD отсутствий и влияние на доступность
+        areas: [back, db, front]
+        deps: [FP2-RECALC]
+        risks: ["UX диапазонов", "timezone"]
+        est_hours: 12
+        DoD:
+          - Ввод диапазоном → разворот по дням; влияние на доступность учтено
+          - Тесты API + визуальная проверка на ресурсном плане
+        artifacts:
+          - absences tests
+
+  - id: PACK_3_VIEWS
+    title: FP3 — Витрины Gantt/Resources
+    goal: API + UI для Gantt и Resource Plan
+    features:
+      - id: FP3-GANTT-API
+        title: /projects/{id}/gantt (диапазон дат)
+        areas: [back]
+        deps: [FP2-RECALC]
+        risks: ["объём ответа", "фильтры"]
+        est_hours: 8
+        DoD:
+          - Ответ соответствует GanttResponse; даты ISO; детерминированность
+          - Поддержан максимум 180 дней в одном запросе (клиентский контроль)
+          - Только from/to без дополнительных фильтров в MVP
+          - Контрактные тесты
+        artifacts:
+          - API tests gantt
+      - id: FP3-GANTT-UI
+        title: UI Gantt (sticky, непрерывные полосы, буферный слой)
+        areas: [front]
+        deps: [FP3-GANTT-API]
+        risks: ["виртуализация", "синхронный скролл"]
+        est_hours: 20
+        DoD:
+          - Рендер в диапазоне 30/60/90; имя исполнителя; сегодня/выходные
+          - Календарный пикер диапазона дат
+          - Инфо‑панель показывает min/max оценки
+          - Визуальные скрин‑тесты
+        artifacts:
+          - visual snapshots
+      - id: FP3-RESOURCES-API
+        title: /projects/{id}/resources (диапазон дат) + общий ресурсный план
+        areas: [back]
+        deps: [FP2-AGGREGATES]
+        risks: ["объём ответа"]
+        est_hours: 8
+        DoD:
+          - Ответ соответствует ResourcesResponse; поддержан проектный и общий режимы
+          - Только from/to без дополнительных фильтров в MVP
+          - Контрактные тесты
+        artifacts:
+          - API tests resources
+      - id: FP3-RESOURCES-UI
+        title: UI Resource Plan (часы/день на исполнителя)
+        areas: [front]
+        deps: [FP3-RESOURCES-API]
+        risks: ["перформанс сетки", "цветовая шкала"]
+        est_hours: 18
+        DoD:
+          - Диапазоны 30/60/90, подсветка недозагрузки, Unassigned строка
+          - Праздники/отсутствия: значки + tooltip; часы в этих ячейках не показываются; легенда содержит значки
+          - Визуальные скрин‑тесты
+        artifacts:
+          - visual snapshots
+
+  - id: PACK_4_QOL
+    title: FP4 — Конфиг и качество жизни
+    goal: Конфигурация календарей, ошибки, индексы/лимиты
+    features:
+      - id: FP4-HOLIDAYS
+        title: Управление праздниками
+        areas: [back, db, front]
+        deps: [FP2-RECALC]
+        risks: ["региональные календари"]
+        est_hours: 10
+        DoD:
+          - CRUD праздников; влияние на доступность и пересчёт
+          - Тесты API и визуальная проверка
+        artifacts:
+          - holidays tests
+      - id: FP4-ERRORS-UNIFIED
+        title: Унифицированные ошибки во всех эндпоинтах
+        areas: [back, front]
+        deps: [FP1-PROJECTS-CRUD]
+        risks: ["маппинг кодов ошибок"]
+        est_hours: 6
+        DoD:
+          - Error { code, message, details? } на всех путях; UI‑маппинг состояний
+          - Контрактные тесты
+        artifacts:
+          - error mapping tests
+      - id: FP4-PERF
+        title: Индексы и перформанс‑контроль (без серверных лимитов размера ответа)
+        areas: [back, db]
+        deps: [FP3-GANTT-API, FP3-RESOURCES-API]
+        risks: ["регресс по контрактам"]
+        est_hours: 8
+        DoD:
+          - Индексы под поиски/фильтры; клиентский контроль диапазонов (≤ 180 дней)
+          - Нагрузочные тесты на объёме; SLO подтверждены (Sync/Recalc/рендер)
+        artifacts:
+          - perf test report
+
+# Параллельность
+# - Внутри пакета: независимые фичи без deps можно вести параллельно.
+# - Между пакетами: соблюдать deps; FPk+1 стартует после Gate FPk.
