@@ -1,6 +1,6 @@
 module.exports = {
     transform: { "^.+\\.tsx?$": "ts-jest" },
     testEnvironment: "jsdom",
-    testMatch: ["**/?(*.)+(spec).[tj]s?(x)"]
+    testMatch: ["**/?(*.)+(spec|test).[tj]s?(x)"]
   };
   

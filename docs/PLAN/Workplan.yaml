@@ -9,35 +9,48 @@ packs:
         deps: []
         risks: ["рассинхрон UI↔API", "контрактные проверки ложно-падают"]
         est_hours: 8
+        status: tests-red
         DoD:
           - OpenAPI валидируется в CI; схемы ответов Error присутствуют во всех путях
           - Контрактные тесты к основным эндпоинтам (стабы)
         artifacts:
           - docs/04_API_Contract.yaml
           - back test stubs
+        covered_scenarios:
+          - e2e: GET /projects 200 + pagination shape
+          - e2e: POST /projects 201 + Project shape
+          - unit: OpenAPI has Error on /recalc
       - id: SKEL-DB-SCHEMA
         title: Начальные миграции БД по DDL
         areas: [back, db]
         deps: []
         risks: ["несоответствие типов NUMERIC/string в API", "миграции не обратимы"]
         est_hours: 10
+        status: tests-red
         DoD:
           - Миграции применяются на чистой БД; схемы совпадают с docs/03_Data_Model.sql
           - Базовые фикстуры пользователей и проектов
         artifacts:
           - docs/03_Data_Model.sql
           - migrations v1
+        covered_scenarios:
+          - integration: migrations run on clean DB (env DATABASE_URL)
       - id: SKEL-FRONT-SCAFFOLD
         title: Каркас страниц и навигации
         areas: [front]
         deps: []
         risks: ["расхождение маршрутов с API", "перформанс виртуализации"]
         est_hours: 6
+        status: tests-red
         DoD:
           - Страницы открываются; состояния empty/loading/error заглушены
           - Токены дизайна подключены; линтеры настроены
         artifacts:
           - front/src/pages/*
+        covered_scenarios:
+          - RTL: Home a11y roles list/listitem + create button aria-label
+          - RTL: Gantt roles tree/grid/complementary; date change triggers fetch
+          - RTL: Resources role grid + legend list; date change triggers fetch
 
   - id: PACK_1_IMPORT
     title: FP1 — Проекты и импорт

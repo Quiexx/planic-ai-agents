@@ -1,0 +1,80 @@
+
+> test
+> jest --runInBand
+
+FAIL test/app.e2e-spec.ts
+  ● App E2E (bootstrap smoke) › health endpoint responds 200
+
+    connect ECONNREFUSED 127.0.0.1:3000
+
+
+
+FAIL test/e2e/skeleton/openapi.e2e-spec.ts
+  ● PACK_0_SKELETON — OpenAPI contract (stub endpoints) › GET /projects supports pagination/filter/sort and returns 200 + payload per schema
+
+    connect ECONNREFUSED 127.0.0.1:3000
+
+
+
+  ● PACK_0_SKELETON — OpenAPI contract (stub endpoints) › POST /projects creates project per ProjectCreateRequest and returns 201 Project
+
+    connect ECONNREFUSED 127.0.0.1:3000
+
+
+
+FAIL test/unit/skeleton/validator.spec.ts
+  ● PACK_0_SKELETON — API Error schema presence validator › ensures /projects/{projectId}/recalc includes 500 Error response in OpenAPI
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /'500':[\s\S]*?#\/components\/schemas\/Error/
+    Received string:  "/projects/{projectId}/recalc:
+        post:
+          summary: Recalculate plan and aggregates for a project
+          parameters:
+            - in: path
+              name: projectId
+              required: true
+              schema: { type: string }
+          responses:
+            '200': { description: Recalc completed }"
+
+      12 | 		const section = nextPathIdx > -1 ? text.slice(sectionStart, nextPathIdx) : text.slice(sectionStart);
+      13 | 		// Expect a 500 error schema reference under this path
+    > 14 | 		expect(section).toMatch(/'500':[\s\S]*?#\/components\/schemas\/Error/);
+         | 		                ^
+      15 | 	});
+      16 | });
+      17 |
+
+      at Object.<anonymous> (test/unit/skeleton/validator.spec.ts:14:19)
+
+FAIL test/integration/skeleton/migrations.spec.ts
+  ● PACK_0_SKELETON — DB migrations baseline › applies initial migrations matching docs/03_Data_Model.sql on a clean DB
+
+    DATABASE_URL is not configured for integration tests
+
+      3 | 		// Intentionally fail until migrations and DATABASE_URL are set up
+      4 | 		const url = process.env.DATABASE_URL;
+    > 5 | 		if (!url) throw new Error('DATABASE_URL is not configured for integration tests');
+        | 		                ^
+      6 | 		// In future: run TypeORM DataSource.initialize() and dataSource.runMigrations()
+      7 | 		// and then verify tables like projects/users exist per DDL
+      8 | 	});
+
+      at Object.<anonymous> (test/integration/skeleton/migrations.spec.ts:5:19)
+
+PASS test/smoke.spec.ts
+
+Test Suites: 4 failed, 1 passed, 5 total
+Tests:       5 failed, 1 passed, 6 total
+Snapshots:   0 total
+Time:        2.199 s, estimated 3 s
+Ran all test suites.
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /home/andrey-lvov/7bits/planic 2/planic-cursor/back
+npm error workspace planic-back
+npm error location /home/andrey-lvov/7bits/planic 2/planic-cursor/back
+npm error command failed
+npm error command sh -c jest --runInBand
