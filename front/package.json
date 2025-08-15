@@ -5,6 +5,7 @@
         "dev": "vite",
         "build": "vite build",
         "test": "jest --runInBand",
+        "test:cov": "jest --coverage --runInBand",
         "lint": "eslint \"**/*.{ts,tsx,js,jsx}\" --no-error-on-unmatched-pattern"
     },
     "devDependencies": {

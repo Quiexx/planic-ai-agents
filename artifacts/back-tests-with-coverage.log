@@ -1,0 +1,31 @@
+FAIL test/integration/skeleton/migrations.spec.ts
+  ● PACK_0_SKELETON — DB migrations baseline › applies initial migrations matching docs/03_Data_Model.sql on a clean DB
+
+    connect ECONNREFUSED 127.0.0.1:5432
+
+
+
+PASS test/e2e/skeleton/openapi.e2e-spec.ts
+PASS test/app.e2e-spec.ts
+PASS test/unit/skeleton/validator.spec.ts
+PASS test/smoke.spec.ts
+---------------------------|---------|----------|---------|---------|-------------------
+File                       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------------------|---------|----------|---------|---------|-------------------
+All files                  |    1.63 |        0 |       0 |    1.88 |                   
+ back                      |       0 |      100 |     100 |       0 |                   
+  jest.config.ts           |       0 |      100 |     100 |       0 | 3-21              
+  ormconfig.ts             |       0 |      100 |     100 |       0 | 1-3               
+ back/db/migrations        |   16.66 |      100 |       0 |   16.66 |                   
+  1700000000000-initial.ts |   16.66 |      100 |       0 |   16.66 | 4-150             
+ back/scripts              |       0 |        0 |       0 |       0 |                   
+  migrate-dev.ts           |       0 |        0 |       0 |       0 | 1-23              
+  migrate.ts               |       0 |        0 |       0 |       0 | 1-17              
+  seed.ts                  |       0 |        0 |       0 |       0 | 1-35              
+---------------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 1 failed, 4 passed, 5 total
+Tests:       1 failed, 5 passed, 6 total
+Snapshots:   0 total
+Time:        4.587 s
+Ran all test suites.

@@ -1,0 +1,16 @@
+PASS src/__tests__/skeleton/ui-skeleton.test.tsx (6.571 s)
+PASS src/App.spec.tsx
+---------------|---------|----------|---------|---------|-----------------------
+File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s     
+---------------|---------|----------|---------|---------|-----------------------
+All files      |   89.74 |    77.67 |   83.63 |   90.41 |                       
+ Gantt.tsx     |   86.08 |    65.51 |   83.87 |   87.75 | 47-53,155-160,209,218 
+ Home.tsx      |     100 |      100 |     100 |     100 |                       
+ Resources.tsx |   94.36 |    90.56 |   80.95 |   93.44 | 78,81-83              
+---------------|---------|----------|---------|---------|-----------------------
+
+Test Suites: 2 passed, 2 total
+Tests:       4 passed, 4 total
+Snapshots:   0 total
+Time:        7.888 s
+Ran all test suites.

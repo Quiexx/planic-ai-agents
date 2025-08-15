@@ -12,7 +12,10 @@ const config: Config = {
   setupFiles: ['<rootDir>/test/setup-env.ts'],
   setupFilesAfterEnv: ['<rootDir>/test/setup.ts'],
   // ускоряет работу с ES-модулями
-  transform: { '^.+\\.tsx?$': ['ts-jest', { tsconfig: 'tsconfig.json' }] }
+  transform: { '^.+\\.tsx?$': ['ts-jest', { tsconfig: 'tsconfig.json' }] },
+  collectCoverage: true,
+  collectCoverageFrom: ['<rootDir>/**/*.ts', '!<rootDir>/**/node_modules/**', '!<rootDir>/**/dist/**'],
+  coverageReporters: ['text', 'lcov']
 };
 
 export default config;
