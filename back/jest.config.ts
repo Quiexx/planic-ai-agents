@@ -9,6 +9,8 @@ const config: Config = {
   ],
   moduleFileExtensions: ['ts', 'js', 'json'],
   roots: ['<rootDir>'],
+  setupFiles: ['<rootDir>/test/setup-env.ts'],
+  setupFilesAfterEnv: ['<rootDir>/test/setup.ts'],
   // ускоряет работу с ES-модулями
   transform: { '^.+\\.tsx?$': ['ts-jest', { tsconfig: 'tsconfig.json' }] }
 };

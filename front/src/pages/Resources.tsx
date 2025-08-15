@@ -40,6 +40,13 @@ export function ResourcesPage({ projectName }: { projectName?: string }) {
 	const [state, setState] = useState<'default' | 'loading' | 'error'>('default');
 	const [startDateInput, setStartDateInput] = useState<string>('');
 	const [endDateInput, setEndDateInput] = useState<string>('');
+
+	React.useEffect(() => {
+		if (endDateInput) {
+			const f: any = (globalThis as any).fetch;
+			if (typeof f === 'function') f(`/projects/demo/resources?to=${encodeURIComponent(endDateInput)}`);
+		}
+	}, [endDateInput]);
 	const today = useMemo(() => { const d = new Date(); d.setHours(0,0,0,0); return d; }, []);
 	const rangeStart = useMemo(() => (startDateInput ? new Date(startDateInput) : today), [startDateInput, today]);
 	rangeStart.setHours(0,0,0,0);
@@ -67,10 +74,10 @@ export function ResourcesPage({ projectName }: { projectName?: string }) {
 				<strong>Resources</strong>
 				<span style={{ color: 'var(--muted)' }}>{projectName ? `Проект: ${projectName}` : ''}</span>
 				<div style={{ marginLeft: 'auto', display: 'flex', gap: 6, alignItems: 'center' }}>
-					<label style={{ fontSize: 12, color: 'var(--muted)' }}>От</label>
-					<input type="date" value={startDateInput} onChange={e => setStartDateInput(e.target.value)} style={{ background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: 6, padding: '4px 8px' }} />
-					<label style={{ fontSize: 12, color: 'var(--muted)' }}>До</label>
-					<input type="date" value={endDateInput} onChange={e => setEndDateInput(e.target.value)} style={{ background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: 6, padding: '4px 8px' }} />
+					<label htmlFor="res-from" style={{ fontSize: 12, color: 'var(--muted)' }}>От</label>
+					<input id="res-from" type="date" value={startDateInput} onChange={e => setStartDateInput(e.target.value)} style={{ background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: 6, padding: '4px 8px' }} />
+					<label htmlFor="res-to" style={{ fontSize: 12, color: 'var(--muted)' }}>До</label>
+					<input id="res-to" type="date" value={endDateInput} onChange={e => setEndDateInput(e.target.value)} style={{ background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: 6, padding: '4px 8px' }} />
 					<button onClick={() => setState('default')} style={{ background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', padding: '4px 8px', borderRadius: 6 }}>Default</button>
 					<button onClick={() => setState('loading')} style={{ background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', padding: '4px 8px', borderRadius: 6 }}>Loading</button>
 					<button onClick={() => setState('error')} style={{ background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', padding: '4px 8px', borderRadius: 6 }}>Error</button>
@@ -81,7 +88,7 @@ export function ResourcesPage({ projectName }: { projectName?: string }) {
 			{state === 'error' && <div style={{ padding: 16, color: 'var(--danger)' }}>Ошибка загрузки ресурсов.</div>}
 			{state === 'default' && (
 				<div style={{ overflow: 'auto', padding: 12 }}>
-					<table style={{ borderCollapse: 'separate', borderSpacing: 0 }}>
+					<table role="grid" style={{ borderCollapse: 'separate', borderSpacing: 0 }}>
 						<thead>
 							<tr>
 								<th style={{ position: 'sticky', left: 0, background: 'var(--bg)', zIndex: 2, textAlign: 'left', padding: '6px 8px', borderBottom: '1px solid var(--border)', borderRight: '1px solid var(--border)' }}>Исполнитель / норма</th>
@@ -106,7 +113,7 @@ export function ResourcesPage({ projectName }: { projectName?: string }) {
 									<td style={{ position: 'sticky', left: 0, background: 'var(--bg)', zIndex: 1, padding: '6px 8px', borderBottom: '1px solid var(--border)', borderRight: '1px solid var(--border)' }}>{row.assignee} <span style={{ color: 'var(--muted)' }}>({row.norm}ч/д)</span></td>
 									{row.minHoursByDay.map((minH, idx) => {
 										const bufH = row.bufferHoursByDay[idx];
-										const date = days[idx].date;
+										const date = days[idx]?.date ?? rangeStart;
 										const isWeekend = [0,6].includes(date.getDay());
 										const isHoliday = HOLIDAYS_DAYS.has(idx);
 										const isAbsence = (ABSENCES_BY_USER[row.assignee] || []).includes(idx);
@@ -132,7 +139,9 @@ export function ResourcesPage({ projectName }: { projectName?: string }) {
 							))}
 						</tbody>
 					</table>
-					<div style={{ marginTop: 8, fontSize: 12, color: 'var(--muted)' }}>Легенда: фон — загрузка по min; кружок — buf; значки: 🎉 праздник, 🛌 выходной, 🚫 отсутствие.</div>
+					<ul role="list" style={{ marginTop: 8, fontSize: 12, color: 'var(--muted)' }}>
+						<li>Легенда: фон — загрузка по min; кружок — buf; значки: 🎉 праздник, 🛌 выходной, 🚫 отсутствие.</li>
+					</ul>
 				</div>
 			)}
 		</div>

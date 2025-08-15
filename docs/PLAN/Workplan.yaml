@@ -9,13 +9,14 @@ packs:
         deps: []
         risks: ["рассинхрон UI↔API", "контрактные проверки ложно-падают"]
         est_hours: 8
-        status: tests-red
+        status: tests-green
         DoD:
           - OpenAPI валидируется в CI; схемы ответов Error присутствуют во всех путях
           - Контрактные тесты к основным эндпоинтам (стабы)
         artifacts:
           - docs/04_API_Contract.yaml
-          - back test stubs
+          - docs/adr/ADR-010-skeleton-openapi-recalc-error.md
+          - artifacts/back-tests.log
         covered_scenarios:
           - e2e: GET /projects 200 + pagination shape
           - e2e: POST /projects 201 + Project shape
@@ -26,13 +27,14 @@ packs:
         deps: []
         risks: ["несоответствие типов NUMERIC/string в API", "миграции не обратимы"]
         est_hours: 10
-        status: tests-red
+        status: tests-green
         DoD:
           - Миграции применяются на чистой БД; схемы совпадают с docs/03_Data_Model.sql
           - Базовые фикстуры пользователей и проектов
         artifacts:
           - docs/03_Data_Model.sql
-          - migrations v1
+          - back/db/migrations/1700000000000-initial.ts
+          - artifacts/back-tests.log
         covered_scenarios:
           - integration: migrations run on clean DB (env DATABASE_URL)
       - id: SKEL-FRONT-SCAFFOLD
@@ -41,12 +43,13 @@ packs:
         deps: []
         risks: ["расхождение маршрутов с API", "перформанс виртуализации"]
         est_hours: 6
-        status: tests-red
+        status: tests-green
         DoD:
           - Страницы открываются; состояния empty/loading/error заглушены
           - Токены дизайна подключены; линтеры настроены
         artifacts:
           - front/src/pages/*
+          - artifacts/front-tests.log
         covered_scenarios:
           - RTL: Home a11y roles list/listitem + create button aria-label
           - RTL: Gantt roles tree/grid/complementary; date change triggers fetch

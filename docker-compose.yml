@@ -1,0 +1,20 @@
+version: '3.9'
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: planic-pg
+    environment:
+      POSTGRES_USER: ${PG_USER:-user}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-pass}
+      POSTGRES_DB: ${PG_DATABASE:-planic_dev}
+    ports:
+      - "${PG_PORT:-54329}:5432"
+    volumes:
+      - planic-pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER:-user}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  planic-pg-data: {}

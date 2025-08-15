@@ -6,12 +6,13 @@
 - Миграции: TypeORM CLI; env через `dotenv/config`.
 
 ## Команды (рекомендация)
-- backend: `npm run build`, `TS_NODE=true npm run migration:generate`, `TS_NODE=true npm run migration:run`, `npm run start:dev`.
+- backend: `npm run build`, `npm run migrate`, `npm run seed`, `npm run dev`.
 - frontend: `npm i && npm run dev`.
-- docker db: `docker compose up -d db`.
+- docker db: `npm run db:start` (остановка: `npm run db:stop`).
 
 ## .env
-- PG_HOST, PG_PORT, PG_DATABASE, PG_USER, PG_PASSWORD
+- DATABASE_URL=postgres://user:pass@127.0.0.1:54329/planic_dev (см. env.example)
+- PG_HOST/PORT/USER/PASSWORD/DB — используются docker-compose для подъёма локальной БД (см. docker-compose.yml)
 - WORKING_DAYS=[true,true,true,true,true,false,false]
 - TAIGA_BASE_URL, TAIGA_USERNAME, TAIGA_PASSWORD
 

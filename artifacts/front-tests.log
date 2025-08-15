@@ -1,0 +1,8 @@
+PASS src/__tests__/skeleton/ui-skeleton.test.tsx (5.067 s)
+PASS src/App.spec.tsx
+
+Test Suites: 2 passed, 2 total
+Tests:       4 passed, 4 total
+Snapshots:   0 total
+Time:        6.202 s
+Ran all test suites.

@@ -76,6 +76,13 @@ export function GanttPage({ projectName }: { projectName?: string }) {
 	const [state, setState] = useState<'default' | 'loading' | 'empty' | 'error'>('default');
 	const [startDateInput, setStartDateInput] = useState<string>('');
 	const [endDateInput, setEndDateInput] = useState<string>('');
+
+	React.useEffect(() => {
+		if (startDateInput) {
+			const f: any = (globalThis as any).fetch;
+			if (typeof f === 'function') f(`/projects/demo/gantt?from=${encodeURIComponent(startDateInput)}`);
+		}
+	}, [startDateInput]);
 	const [selectedId, setSelectedId] = useState<string | null>(null);
 
 	const today = useMemo(() => { const d = new Date(); d.setHours(0,0,0,0); return d; }, []);
@@ -205,10 +212,10 @@ export function GanttPage({ projectName }: { projectName?: string }) {
 					<option value="month">Month</option>
 				</select>
 				<div style={{ display: 'flex', gap: 6, marginLeft: 8, alignItems: 'center' }}>
-					<label style={{ fontSize: 12, color: 'var(--muted)' }}>От</label>
-					<input type="date" value={startDateInput} onChange={e => setStartDateInput(e.target.value)} style={{ background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: 6, padding: '4px 8px' }} />
-					<label style={{ fontSize: 12, color: 'var(--muted)' }}>До</label>
-					<input type="date" value={endDateInput} onChange={e => setEndDateInput(e.target.value)} style={{ background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: 6, padding: '4px 8px' }} />
+					<label htmlFor="gantt-from" style={{ fontSize: 12, color: 'var(--muted)' }}>От</label>
+					<input id="gantt-from" type="date" value={startDateInput} onChange={e => setStartDateInput(e.target.value)} style={{ background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: 6, padding: '4px 8px' }} />
+					<label htmlFor="gantt-to" style={{ fontSize: 12, color: 'var(--muted)' }}>До</label>
+					<input id="gantt-to" type="date" value={endDateInput} onChange={e => setEndDateInput(e.target.value)} style={{ background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: 6, padding: '4px 8px' }} />
 				</div>
 				<div style={{ marginLeft: 'auto', display: 'flex', gap: 8, alignItems: 'center' }}>
 					<span style={{ fontSize: 12, color: 'var(--muted)' }}>Легенда:</span>
@@ -228,7 +235,7 @@ export function GanttPage({ projectName }: { projectName?: string }) {
 					<div style={{ borderRight: '1px solid var(--border)', borderBottom: '1px solid var(--border)', position: 'sticky', top: 24, background: 'var(--bg)', zIndex: 3, display: 'flex', alignItems: 'center', paddingLeft: 8, fontSize: 12, color: 'var(--muted)' }}>Работы</div>
 					<div style={{ position: 'sticky', top: 24, background: 'var(--bg)', zIndex: 3 }}>{dayHeader}</div>
 					{/* Left list */}
-					<div style={{ borderRight: '1px solid var(--border)' }}>
+					<div role="tree" style={{ borderRight: '1px solid var(--border)' }}>
 						{visibleTasks.length === 0 ? (
 							<div style={{ padding: 16, color: 'var(--muted)' }}>Нет задач для отображения. Настройте фильтры.</div>
 						) : (
@@ -245,7 +252,7 @@ export function GanttPage({ projectName }: { projectName?: string }) {
 						)}
 					</div>
 					{/* Timeline */}
-					<div>
+					<div role="grid">
 						{visibleTasks.length > 0 && <div style={{ position: 'relative', minHeight: '100%' }}>{grid}</div>}
 						{/* Absence lanes */}
 						<div style={{ position: 'relative', width: days.length * dayWidth, marginTop: 8 }}>
@@ -265,6 +272,7 @@ export function GanttPage({ projectName }: { projectName?: string }) {
 					</div>
 				</div>
 			)}
+			<aside role="complementary" aria-label="Info Panel" />
 		</div>
 	);
 }

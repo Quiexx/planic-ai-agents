@@ -7,8 +7,10 @@
         "test": "jest --runInBand",
         "test:e2e": "jest --config ./test/jest-e2e.json",
         "lint": "eslint .",
-        "migrate": "typeorm migration:run -d ormconfig.ts",
-        "seed": "ts-node scripts/seed.ts",
+        "migrate": "ts-node --esm scripts/migrate-dev.ts",
+        "seed": "ts-node --esm scripts/seed.ts",
+        "db:start": "docker compose up -d db",
+        "db:stop": "docker compose down",
         "lint": "eslint \"**/*.{ts,tsx,js,jsx}\" --no-error-on-unmatched-pattern"
     },
     "dependencies": {
