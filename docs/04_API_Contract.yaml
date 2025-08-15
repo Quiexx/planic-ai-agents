@@ -21,6 +21,136 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Project'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    get:
+      summary: List projects
+      parameters:
+        - in: query
+          name: search
+          schema: { type: string }
+        - in: query
+          name: createdFrom
+          schema: { type: string, format: date }
+        - in: query
+          name: createdTo
+          schema: { type: string, format: date }
+        - in: query
+          name: page
+          schema: { type: integer, minimum: 1, default: 1 }
+        - in: query
+          name: size
+          schema: { type: integer, minimum: 1, maximum: 200, default: 20 }
+        - in: query
+          name: sort
+          schema: { type: string, enum: [name, createdAt] }
+      responses:
+        '200':
+          description: Project list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Project' }
+                  page: { type: integer }
+                  size: { type: integer }
+                  total: { type: integer }
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /projects/{projectId}:
+    get:
+      summary: Get project
+      parameters:
+        - in: path
+          name: projectId
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Project
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      summary: Update project
+      parameters:
+        - in: path
+          name: projectId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Project'
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /projects/{projectId}/sync:
     post:
       summary: Import CSV (from stored project URLs by default) and fetch Taiga history (idempotent), then optionally recalc
@@ -53,6 +183,18 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SyncResult'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /projects/{projectId}/recalc:
     post:
       summary: Recalculate plan and aggregates for a project
@@ -77,6 +219,15 @@ paths:
         - in: query
           name: to
           schema: { type: string, format: date }
+        - in: query
+          name: assigneeLogin
+          schema: { type: string }
+        - in: query
+          name: status
+          schema: { type: string }
+        - in: query
+          name: types
+          schema: { type: string, description: 'Comma-separated types: epic,story,task' }
       responses:
         '200':
           description: Gantt items
@@ -84,6 +235,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GanttResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /projects/{projectId}/resources:
     get:
       summary: Query resource load within date range
@@ -98,6 +267,9 @@ paths:
         - in: query
           name: to
           schema: { type: string, format: date }
+        - in: query
+          name: assigneeLogin
+          schema: { type: string }
       responses:
         '200':
           description: Resource load
@@ -105,6 +277,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ResourcesResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /projects/{projectId}/absences:
     get:
       summary: List absences for a project (by user and date range)
@@ -131,6 +321,18 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Absence'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
     post:
       summary: Create absences by range (expands to per-day records)
       parameters:
@@ -147,6 +349,24 @@ paths:
       responses:
         '201':
           description: Created
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
     delete:
       summary: Delete absences by range or by user/day
       parameters:
@@ -169,6 +389,24 @@ paths:
           schema: { type: string, format: date, description: 'If provided, deletes a single day' }
       responses:
         '204': { description: Deleted }
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 components:
   schemas:
     ProjectCreateRequest:
@@ -201,6 +439,13 @@ components:
         epicsCsvUrl: { type: string, format: uri }
         userstoriesCsvUrl: { type: string, format: uri }
         tasksCsvUrl: { type: string, format: uri }
+        createdAt: { type: string, format: date-time }
+    Error:
+      type: object
+      properties:
+        code: { type: string }
+        message: { type: string }
+        details: { type: object, additionalProperties: true }
     Warning:
       type: object
       properties:
@@ -238,6 +483,9 @@ components:
         subject: { type: string }
         assigneeLogin: { type: string }
         assigneeName: { type: string }
+        status: { type: string, description: 'Canonical or source status label' }
+        estimatedHoursMin: { type: number }
+        estimatedHoursMax: { type: number }
         start: { type: string, format: date }
         finish: { type: string, format: date }
         bufferFinish: { type: string, format: date }

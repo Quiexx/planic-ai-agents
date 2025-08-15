@@ -1,8 +1,20 @@
 # Экраны и состояния
-- /: default (список проектов) / empty
-- /gantt: default / zoom / loading / empty / error
-- /resources: default / loading / error
-- /import: idle / preview / errors / success
-- /settings: general / integrations / reference
-- /global-settings: calendars / taiga-sync / performance
-- /project/new: form / success
+- `/`: default (список проектов) / empty / loading / error
+  - A11y: список проектов `role="list"`/`listitem`; кнопка "Создать" с `aria-label`
+  - Keyboard: `Enter` открыть проект; `N` создать
+- `/gantt?project=:id`: default / zoom / loading / empty / error; выбор дат От/До; Info Panel с min/max/dates
+  - A11y: левый список `role="tree"`; таймлайн `role="grid"`; Info Panel `role="complementary"`
+  - Keyboard: `ArrowUp/Down` выбор строки; `ArrowLeft/Right` свёртка/развёртка; `+/-` zoom; `Shift+ArrowLeft/Right` сдвиг диапазона; `I` фокус на Info Panel; `Esc` назад
+- `/resources?project=:id`: default / loading / empty / error; выбор дат От/До; легенда с иконками (🎉/🛌/🚫)
+  - A11y: `role="grid"`; легенда `role="list"`
+  - Keyboard: `ArrowLeft/Right` по дням; `ArrowUp/Down` по исполнителям; `?` открыть легенду
+- `/import?project=:id`: idle / preview / errors / success (прототип)
+  - A11y: Dropzone `role="button"` с label; таблицы превью `role="table"`
+  - Keyboard: `Space/Enter` активировать дропзону; `Tab` по ошибкам
+- `/settings?project=:id`: general / integrations (login/password) / reference (team availability)
+  - A11y: `role="tablist"`/`tab`/`tabpanel`; формы с привязкой label
+  - Keyboard: `ArrowLeft/Right` переключение вкладок; `Ctrl+S` submit
+- `/global-settings`: calendars / taiga-sync / performance
+  - A11y: формы как выше
+- `/project/new`: form / success
+  - A11y: пошаговая форма; `aria-invalid` на ошибках; `aria-live` для успеха

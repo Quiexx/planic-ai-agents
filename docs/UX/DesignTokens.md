@@ -15,6 +15,8 @@
 - color.weekend.bg: rgba(148,163,184,0.26)
 - color.buffer.bg: rgba(245,158,11,0.42)
 - color.buffer.border: rgba(245,158,11,0.9)
+- color.focus: #60a5fa
+- color.info: #38bdf8
 
 ## Radius
 - radius.sm: 0.25rem
@@ -47,3 +49,8 @@
 - duration.fast: 150ms
 - duration.normal: 250ms
 - duration.slow: 400ms
+
+## A11y
+- focus.outline.width: 2px
+- focus.outline.color: var(--color.focus)
+- focus.outline.offset: 2px
