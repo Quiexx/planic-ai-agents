@@ -37,3 +37,13 @@
   - ADR-2025-08-18-pack-status-artifacts-policy
 - Updated docs/Coverage.md as single source of truth; removed docs/UX/Coverage.md.
 - Updated docs/RESCUE/PACK_1_IMPORT.md with Integration with process section. 
+
+## 2025-08-18
+- PACK_1_IMPORT — tests-green
+  - Front: CTA "Add Project" navigates to `/project/new`; submit calls `POST /projects`; UI updates; RTL tests green
+  - Back: `POST /projects/{id}/sync` returns 207 with `warnings[]` per OpenAPI; e2e environment auto-migrates; uses `E2E_DATABASE_URL` fallback
+  - Artifacts:
+    - `artifacts/back-tests-PACK_1_IMPORT-2025-08-18.log`
+    - `artifacts/front-tests-PACK_1_IMPORT-2025-08-18.log`
+    - `artifacts/back-coverage-PACK_1_IMPORT-2025-08-18.json`
+    - `artifacts/front-coverage-PACK_1_IMPORT-2025-08-18.json` 

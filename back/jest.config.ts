@@ -17,7 +17,7 @@ const config: Config = {
   collectCoverage: true,
   collectCoverageFrom: ['<rootDir>/src/**/*.ts'],
   coveragePathIgnorePatterns: ['<rootDir>/test/', '<rootDir>/scripts/', '<rootDir>/ormconfig.ts', '<rootDir>/jest.config.ts'],
-  coverageReporters: ['text', 'lcov']
+  coverageReporters: ['text', 'lcov', 'json-summary']
 };
 
 export default config;

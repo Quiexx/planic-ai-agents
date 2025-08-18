@@ -160,3 +160,25 @@
 - Пробел: Бэкенд тесты падают из‑за отсутствующих зависимостей/окружения (`@nestjs/*`, `typeorm`, `csv-parse/sync`, `DATABASE_URL`). Требуется стратегия поднятия тестового приложения/БД или стабы.
 - Статус: открыто
 - Ссылка на вопросы: QUESTIONS.md#rescue-2025-08-18
+
+## [2025-08-18] Тема: PACK_1_IMPORT — Home CTA и Add Project API
+- Пробел: На Home кнопка «Добавить проект» не ведёт на `/project/new` (нет обработчика навигации). Тест: `front/src/__tests__/projects/home-add-project.nav.test.tsx` падает.
+- Пробел: Страница `/project/new` не вызывает `POST /projects` по сабмиту (нет адаптера API). Тест: `front/src/__tests__/projects/add-project.cta.test.tsx` ожидает `fetch('/projects',{method:'POST'})` и корректное тело.
+- Статус: открыто
+- Ссылка на вопросы: QUESTIONS.md#rescue-2025-08-18
+
+## [2025-08-18] Тема: PACK_1_IMPORT — API base для Add Project
+- Пробел: `front/src/pages/ProjectNew.tsx` вызывает `fetch('/projects', ...)` на origin dev‑сервера (`http://localhost:5173`), что приводит к `404 Not Found` в dev. По OpenAPI сервер бекенда — `http://localhost:3000`. Нужен единый API‑бейс (env) или dev‑proxy.
+- Тест: `front/src/__tests__/projects/add-project.api-base.test.tsx` — ожидает абсолютный URL бекенда.
+- Статус: открыто
+- Ссылка на вопросы: QUESTIONS.md#rescue-2025-08-18
+
+## [2025-08-18] Тема: POST /projects возвращает 201 без записи в БД (фолбэк маскирует ошибки)
+- Пробел (было): При обращении к `POST /projects` возвращается `201` и тело проекта даже в случаях, когда БД недоступна/не сконфигурирована (нет `DATABASE_URL`) или не применены миграции (нет таблицы `projects`). Фактическая запись в БД не производится.
+- Анализ причины: В `back/src/projects.controller.ts` блок `try { ... INSERT ... } catch { return synthetic }` возвращает «синтетический» объект проекта при любой ошибке подключения/SQL (см. также аналогичные фолбэки в `GET /projects` и `GET /projects/{id}`). Логирование выключено, исключение не пробрасывается, статус по умолчанию остаётся `201`.
+- Последствия: UI/ручные проверки видят «успех», но данные не сохраняются; интеграционные тесты на персистентность падают/зависимы от окружения; диагностика сложна из‑за отсутствия явной ошибки/логов.
+- Решение: Для всех write‑эндпоинтов при сбоях БД возвращаем `5xx` с `Error { code: 'db_unavailable' }`, «успешные» фолбэки запрещены; сервер падает на старте без `DATABASE_URL`; добавить readiness/health‑чеки; обязательные негативные тесты. Фолбэки для read‑эндпоинтов также запрещены.
+- Статус: закрыто
+- Ссылка на ответ: ANSWERS.md#Ответы-на-#db-fallback-201-2025-08-18
+- Решение/ссылка на ADR: docs/adr/ADR-2025-08-18-db-fallbacks-and-error-policy.md
+- Связанные документы: `docs/04_API_Contract.yaml`, `docs/08_Dev_Setup.md`, тесты `back/test/integration/projects/create-persists.spec.ts`.

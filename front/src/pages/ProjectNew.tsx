@@ -7,10 +7,52 @@ export function ProjectNewPage() {
 	const [tasksUrl, setTasksUrl] = useState('');
 	const [coef, setCoef] = useState(1.5);
 	const [status, setStatus] = useState<string | null>(null);
+	const [submitting, setSubmitting] = useState(false);
+	const [error, setError] = useState<string | null>(null);
 
-	function submit(e: React.FormEvent) {
+	function getApiBase(): string {
+		let base = 'http://localhost:3000';
+		if (typeof process !== 'undefined' && (process as any)?.env?.VITE_API_BASE_URL) {
+			base = (process as any).env.VITE_API_BASE_URL as string;
+		}
+		try {
+			// Avoid TypeScript parse of import.meta via eval
+			const meta = (0, eval)('import.meta');
+			const viteBase = (meta && (meta as any).env && (meta as any).env.VITE_API_BASE_URL) as string | undefined;
+			if (viteBase) base = viteBase;
+		} catch {}
+		return String(base || '').replace(/\/$/, '');
+	}
+
+	async function submit(e: React.FormEvent) {
 		e.preventDefault();
-		setStatus('Проект создан (мок). CSV будут браться по указанным ссылкам.');
+		setSubmitting(true);
+		setError(null);
+		setStatus(null);
+		try {
+			const apiBase = getApiBase();
+			const res = await (globalThis as any).fetch(`${apiBase}/projects`, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					name,
+					epicsCsvUrl: epicsUrl,
+					userstoriesCsvUrl: storiesUrl,
+					tasksCsvUrl: tasksUrl,
+					estimationCoefficient: coef
+				})
+			});
+			if (!res?.ok) {
+				setError('Ошибка создания проекта');
+				return;
+			}
+			setStatus('Проект создан');
+			window.location.hash = '#/'
+		} catch (err) {
+			setError('Ошибка сети');
+		} finally {
+			setSubmitting(false);
+		}
 	}
 
 	return (
@@ -40,10 +82,11 @@ export function ProjectNewPage() {
 					<input type="number" step="0.1" value={coef} onChange={e => setCoef(parseFloat(e.target.value))} style={{ background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: 6, padding: '6px 10px' }} />
 				</label>
 				<div style={{ display: 'flex', gap: 8 }}>
-					<button type="submit" style={{ background: 'var(--primary)', color: 'white', padding: '6px 10px', borderRadius: 6, border: '1px solid var(--border)' }}>Создать</button>
+					<button type="submit" disabled={submitting} style={{ background: 'var(--primary)', color: 'white', padding: '6px 10px', borderRadius: 6, border: '1px solid var(--border)' }}>Создать</button>
 					<a href="#/" style={{ background: 'var(--surface)', color: 'var(--text)', padding: '6px 10px', borderRadius: 6, textDecoration: 'none', border: '1px solid var(--border)' }}>Отмена</a>
 				</div>
 				{status && <div style={{ color: 'var(--success)' }}>{status}</div>}
+				{error && <div style={{ color: 'var(--error)' }}>{error}</div>}
 			</form>
 		</div>
 	);

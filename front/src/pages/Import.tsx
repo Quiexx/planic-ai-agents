@@ -1,11 +1,14 @@
 import React, { useState, useRef } from 'react';
 
-type Step = 'idle' | 'preview' | 'errors' | 'success';
+type Step = 'idle' | 'preview' | 'errors' | 'success' | 'warnings';
+
+type WarningItem = { code: string; entityType?: string; ref?: string; csvRow?: number; message?: string };
 
 export function ImportPage() {
 	const [step, setStep] = useState<Step>('idle');
 	const [fileNames, setFileNames] = useState<string[]>([]);
 	const fileInputRef = useRef<HTMLInputElement | null>(null);
+	const [warnings, setWarnings] = useState<WarningItem[]>([]);
 
 	function onFiles(e: React.ChangeEvent<HTMLInputElement>) {
 		const files = Array.from(e.target.files ?? []).map(f => f.name);
@@ -24,11 +27,27 @@ export function ImportPage() {
 		const params = new URLSearchParams(query);
 		const projectId = params.get('project') || 'p1';
 		try {
-			await (globalThis as any).fetch(`/projects/${projectId}/sync`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
-			setStep('success');
+			const res = await (globalThis as any).fetch(`/projects/${projectId}/sync`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
+			let data: any = {};
+			try { data = await res.json(); } catch {}
+			if (res.status === 207 && Array.isArray(data?.warnings) && data.warnings.length > 0) {
+				setWarnings(data.warnings as WarningItem[]);
+				setStep('warnings');
+				return;
+			}
+			if (res.ok) {
+				setStep('success');
+				return;
+			}
+			setStep('errors');
 		} catch (e) {
 			setStep('errors');
 		}
+	}
+
+	function copyWarnings() {
+		const lines = warnings.map(w => `code=${w.code}; ref=${w.ref ?? ''}; csvRow=${w.csvRow ?? ''}`).join('\n');
+		try { navigator.clipboard.writeText(lines); } catch {}
 	}
 
 	return (
@@ -97,6 +116,36 @@ export function ImportPage() {
 							<div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
 								<button onClick={() => setStep('preview')} style={{ background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', padding: '6px 10px', borderRadius: 6 }}>Back</button>
 								<button onClick={onApply} style={{ background: 'var(--primary)', color: 'white', border: '1px solid var(--border)', padding: '6px 10px', borderRadius: 6 }}>Apply with warnings</button>
+							</div>
+						</div>
+					)}
+
+					{step === 'warnings' && (
+						<div>
+							<div style={{ color: 'var(--warning)', marginBottom: 8 }}>Предупреждения</div>
+							<div style={{ overflow: 'auto', border: '1px solid var(--border)', borderRadius: 8 }}>
+								<table role="table" style={{ width: '100%', borderCollapse: 'collapse' }}>
+									<thead>
+										<tr style={{ background: 'var(--surface)' }}>
+											<th style={{ textAlign: 'left', padding: 8, borderBottom: '1px solid var(--border)' }}>code</th>
+											<th style={{ textAlign: 'left', padding: 8, borderBottom: '1px solid var(--border)' }}>ref</th>
+											<th style={{ textAlign: 'left', padding: 8, borderBottom: '1px solid var(--border)' }}>csvRow</th>
+										</tr>
+									</thead>
+									<tbody>
+										{warnings.map((w, i) => (
+											<tr key={i}>
+												<td style={{ padding: 8, borderBottom: '1px solid var(--border)' }}>{w.code}</td>
+												<td style={{ padding: 8, borderBottom: '1px solid var(--border)' }}>{w.ref ?? ''}</td>
+												<td style={{ padding: 8, borderBottom: '1px solid var(--border)' }}>{w.csvRow ?? ''}</td>
+											</tr>
+										))}
+									</tbody>
+								</table>
+							</div>
+							<div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
+								<button onClick={copyWarnings} style={{ background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', padding: '6px 10px', borderRadius: 6 }}>Копировать</button>
+								<button onClick={() => setStep('idle')} style={{ background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', padding: '6px 10px', borderRadius: 6 }}>Готово</button>
 							</div>
 						</div>
 					)}

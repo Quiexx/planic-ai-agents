@@ -5,5 +5,6 @@ module.exports = {
     collectCoverage: true,
     collectCoverageFrom: ["src/**/*.{ts,tsx}"],
     coveragePathIgnorePatterns: ["/__tests__/"],
+    coverageReporters: ["text", "lcov", "json-summary"],
   };
   

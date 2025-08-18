@@ -1,0 +1,69 @@
+
+> test
+> jest --config ./jest.config.ts --runInBand
+
+PASS test/e2e/projects/projects-create.e2e-spec.ts
+PASS test/e2e/sync/sync.e2e-spec.ts
+PASS test/unit/sync.service.spec.ts
+PASS test/e2e/projects/projects.e2e-spec.ts
+PASS test/e2e/skeleton/openapi.e2e-spec.ts
+PASS test/integration/skeleton/migrations.spec.ts
+PASS test/integration/projects/indexes.spec.ts
+PASS test/unit/projects/openapi-projects.spec.ts
+PASS test/unit/skeleton/validator.spec.ts
+-------------------------|---------|----------|---------|---------|----------------------
+File                     | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s    
+-------------------------|---------|----------|---------|---------|----------------------
+All files                |   85.64 |    61.48 |     100 |   90.22 |                      
+ src                     |   91.35 |    57.14 |     100 |      92 |                      
+  app.module.ts          |     100 |      100 |     100 |     100 |                      
+  db.ts                  |    90.9 |       75 |     100 |     100 | 8                    
+  main.ts                |   88.88 |        0 |     100 |   88.88 | 12                   
+  projects.controller.ts |   91.07 |    60.41 |     100 |   90.74 | 37,61,72,84,98       
+ src/sync                |   81.81 |    64.13 |     100 |   88.88 |                      
+  service.ts             |   81.81 |    64.13 |     100 |   88.88 | 38-39,90,109-115,126 
+-------------------------|---------|----------|---------|---------|----------------------
+
+Test Suites: 9 passed, 9 total
+Tests:       15 passed, 15 total
+Snapshots:   0 total
+Time:        11.201 s
+Ran all test suites.
+Jest did not exit one second after the test run has completed.
+
+'This usually means that there are asynchronous operations that weren't stopped in your tests. Consider running Jest with `--detectOpenHandles` to troubleshoot this issue.
+
+> test
+> jest --config ./jest.config.ts --runInBand
+
+PASS test/integration/projects/create-persists.spec.ts
+PASS test/e2e/sync/sync.e2e-spec.ts
+PASS test/unit/sync.service.spec.ts
+PASS test/e2e/projects/projects.e2e-spec.ts
+PASS test/e2e/skeleton/openapi.e2e-spec.ts
+PASS test/e2e/projects/projects-create.e2e-spec.ts
+PASS test/integration/skeleton/migrations.spec.ts
+PASS test/integration/projects/indexes.spec.ts
+PASS test/unit/projects/openapi-projects.spec.ts
+PASS test/unit/skeleton/validator.spec.ts
+-------------------------|---------|----------|---------|---------|-------------------
+File                     | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------------|---------|----------|---------|---------|-------------------
+All files                |    89.6 |    65.54 |     100 |   94.82 |                   
+ src                     |   91.35 |    57.14 |     100 |      92 |                   
+  app.module.ts          |     100 |      100 |     100 |     100 |                   
+  db.ts                  |    90.9 |       75 |     100 |     100 | 8                 
+  main.ts                |   88.88 |        0 |     100 |   88.88 | 12                
+  projects.controller.ts |   91.07 |    60.41 |     100 |   90.74 | 37,61,72,84,98    
+ src/sync                |   88.42 |    70.65 |     100 |   96.96 |                   
+  service.ts             |   88.42 |    70.65 |     100 |   96.96 | 39,90,126         
+-------------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 10 passed, 10 total
+Tests:       16 passed, 16 total
+Snapshots:   0 total
+Time:        11.499 s
+Ran all test suites.
+Jest did not exit one second after the test run has completed.
+
+'This usually means that there are asynchronous operations that weren't stopped in your tests. Consider running Jest with `--detectOpenHandles` to troubleshoot this issue.

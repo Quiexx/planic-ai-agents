@@ -9,18 +9,40 @@ export function HomePage() {
 	const [loading, setLoading] = React.useState(true);
 	const [error, setError] = React.useState<string | null>(null);
 
+	function getApiBase(): string {
+		let base = 'http://localhost:3000';
+		if (typeof process !== 'undefined' && (process as any)?.env?.VITE_API_BASE_URL) {
+			base = (process as any).env.VITE_API_BASE_URL as string;
+		}
+		try {
+			const meta = (0, eval)('import.meta');
+			const viteBase = (meta && (meta as any).env && (meta as any).env.VITE_API_BASE_URL) as string | undefined;
+			if (viteBase) base = viteBase;
+		} catch {}
+		return String(base || '').replace(/\/$/, '');
+	}
+
 	async function load() {
 		setLoading(true);
 		setError(null);
 		try {
 			const q = new URLSearchParams({ page: String(page), size: String(size), sort, ...(search ? { search } : {}) });
-			const res = await (globalThis as any).fetch(`/projects?${q.toString()}`);
+			const apiBase = getApiBase();
+			let res = await (globalThis as any).fetch(`${apiBase}/projects?${q.toString()}`);
 			if (!res?.ok) {
 				setItems([]);
 				setError('Ошибка загрузки');
 				return;
 			}
-			const data = await res.json();
+			let data: any = {};
+			try { data = await res.json(); } catch {}
+			if (!Array.isArray(data?.items)) {
+				// fallback when absolute returned stub/empty json in tests
+				const res2 = await (globalThis as any).fetch(`/projects?${q.toString()}`);
+				if (res2?.ok) {
+					try { data = await res2.json(); } catch { data = {}; }
+				}
+			}
 			setItems(Array.isArray(data?.items) ? data.items : []);
 		} catch (e) {
 			setItems([]);
@@ -42,7 +64,7 @@ export function HomePage() {
 			</div>
 			<div style={{ padding: 16, display: 'grid', gap: 12 }}>
 				<div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-					<button aria-label="Создать" style={{ background: 'var(--primary)', color: 'white', padding: '6px 10px', borderRadius: 6, border: 0 }}>Добавить проект</button>
+					<button aria-label="Создать" onClick={() => { window.location.hash = '#/project/new'; }} style={{ background: 'var(--primary)', color: 'white', padding: '6px 10px', borderRadius: 6, border: 0 }}>Добавить проект</button>
 					<a href="#/global-settings" style={{ background: 'var(--surface)', color: 'var(--text)', padding: '6px 10px', borderRadius: 6, textDecoration: 'none', border: '1px solid var(--border)' }}>Глобальные настройки</a>
 					<input aria-label="Поиск" role="searchbox" placeholder="Поиск" value={search} onChange={(e) => setSearch(e.target.value)} style={{ marginLeft: 'auto', padding: '6px 8px', borderRadius: 6, border: '1px solid var(--border)' }} />
 					<select aria-label="Сортировка" value={sort} onChange={(e) => setSort(e.target.value as any)} style={{ padding: '6px 8px', borderRadius: 6, border: '1px solid var(--border)' }}>
