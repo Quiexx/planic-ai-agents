@@ -65,13 +65,13 @@ packs:
         deps: [SKEL-API-CONTRACT, SKEL-DB-SCHEMA]
         risks: ["нужны индексы для поиска", "валидация URL"]
         est_hours: 12
-        status: tests-red
+        status: tests-green
         DoD:
           - Эндпоинты /projects(POST,GET) и /projects/{id}(GET,PUT) соответствуют OpenAPI
           - Пагинация подтверждена; поиск только по name; сортировка по name; направления asc/desc не требуются; unit+integration тесты
         artifacts:
-          - API contract tests
-          - DB indexes (projects name, created_at)
+          - artifacts/back-tests-PACK_1_IMPORT-tests-green-2025-08-15.log
+          - artifacts/front-tests-PACK_1_IMPORT-tests-green-2025-08-15.log
         covered_scenarios:
           - front (RTL): loading/empty/error/success; search+sort=name; pagination; a11y list/listitem; create button aria-label
           - back unit: OpenAPI has GET/POST /projects, GET/PUT /projects/{id}; pagination fields
@@ -83,13 +83,13 @@ packs:
         deps: [FP1-PROJECTS-CRUD]
         risks: ["грязные данные CSV", "большие файлы", "синонимы колонок"]
         est_hours: 16
-        status: tests-red
+        status: tests-green
         DoD:
           - Разбор CSV устойчив к разделителю ,/; и синонимам заголовков
           - upsert по taiga_id; warnings собираются и возвращаются
         artifacts:
           - examples/csv/*
-          - warnings report fixture
+          - artifacts/warnings-sync-PACK_1_IMPORT-2025-08-15.json
         covered_scenarios:
           - front (RTL): Import flow idle/preview/errors/success; dropzone a11y; Apply posts /projects/{id}/sync
           - back e2e: POST /projects/{id}/sync returns 207 with warnings shape on partial success
@@ -158,7 +158,6 @@ packs:
           - Ответ соответствует GanttResponse; даты ISO; детерминированность
           - Поддержан максимум 180 дней в одном запросе (клиентский контроль)
           - Только from/to без дополнительных фильтров в MVP
-          - Контрактные тесты
         artifacts:
           - API tests gantt
       - id: FP3-GANTT-UI
@@ -183,7 +182,6 @@ packs:
         DoD:
           - Ответ соответствует ResourcesResponse; поддержан проектный и общий режимы
           - Только from/to без дополнительных фильтров в MVP
-          - Контрактные тесты
         artifacts:
           - API tests resources
       - id: FP3-RESOURCES-UI

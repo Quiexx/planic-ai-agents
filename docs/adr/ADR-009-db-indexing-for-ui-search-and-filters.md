@@ -1,6 +1,6 @@
 # ADR-009: DB indexing for UI search/sort and date-range queries (draft)
 
-Status: Proposed
+Status: Accepted
 Date: 2025-08-14
 
 Context

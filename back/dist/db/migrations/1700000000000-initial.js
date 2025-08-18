@@ -21,6 +21,9 @@ class Initial1700000000000 {
 				created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 				updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 			)`,
+            // add indexes to support search/sort for projects list
+            'CREATE INDEX IF NOT EXISTS idx_projects_name ON projects(name)',
+            'CREATE INDEX IF NOT EXISTS idx_projects_created_at ON projects(created_at)',
             `CREATE TABLE IF NOT EXISTS users (
 				id TEXT PRIMARY KEY,
 				login TEXT NOT NULL UNIQUE,
@@ -166,6 +169,8 @@ class Initial1700000000000 {
 		DROP TABLE IF EXISTS epics;
 		DROP TABLE IF EXISTS statuses_map;
 		DROP TABLE IF EXISTS users;
+		DROP INDEX IF EXISTS idx_projects_created_at;
+		DROP INDEX IF EXISTS idx_projects_name;
 		DROP TABLE IF EXISTS projects;
 		`);
     }

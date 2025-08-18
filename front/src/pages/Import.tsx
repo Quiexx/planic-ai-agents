@@ -1,15 +1,34 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 
 type Step = 'idle' | 'preview' | 'errors' | 'success';
 
 export function ImportPage() {
 	const [step, setStep] = useState<Step>('idle');
 	const [fileNames, setFileNames] = useState<string[]>([]);
+	const fileInputRef = useRef<HTMLInputElement | null>(null);
 
 	function onFiles(e: React.ChangeEvent<HTMLInputElement>) {
 		const files = Array.from(e.target.files ?? []).map(f => f.name);
 		setFileNames(files);
 		setStep('preview');
+	}
+
+	function openFileDialog() {
+		fileInputRef.current?.click();
+	}
+
+	async function onApply() {
+		// get project id from hash query if present, default to p1
+		const hash = window.location.hash || '#/';
+		const query = hash.split('?')[1] || '';
+		const params = new URLSearchParams(query);
+		const projectId = params.get('project') || 'p1';
+		try {
+			await (globalThis as any).fetch(`/projects/${projectId}/sync`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
+			setStep('success');
+		} catch (e) {
+			setStep('errors');
+		}
 	}
 
 	return (
@@ -27,8 +46,14 @@ export function ImportPage() {
 				<div style={{ display: 'grid', gap: 16 }}>
 					{step === 'idle' && (
 						<div style={{ border: '1px dashed var(--border)', borderRadius: 8, padding: 24, textAlign: 'center', color: 'var(--muted)' }}>
-							<div>Upload CSV (epics.csv, userstories.csv, tasks.csv)</div>
-							<input type="file" multiple accept=".csv" onChange={onFiles} style={{ marginTop: 12 }} />
+							<button role="button" onClick={openFileDialog} onKeyDown={(e) => { if (e.key === ' ') { e.preventDefault(); openFileDialog(); } }} style={{ background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', padding: '8px 12px', borderRadius: 6 }}>Загрузить CSV</button>
+							<div style={{ marginTop: 12 }}>
+								<label htmlFor="csv-input">CSV</label>
+								<input id="csv-input" ref={fileInputRef} type="file" multiple accept=".csv" onChange={onFiles} style={{ marginLeft: 8 }} />
+							</div>
+							<div style={{ marginTop: 12 }}>
+								<button onClick={onApply} style={{ background: 'var(--primary)', color: 'white', border: '1px solid var(--border)', padding: '6px 10px', borderRadius: 6 }}>Применить</button>
+							</div>
 						</div>
 					)}
 
@@ -36,7 +61,7 @@ export function ImportPage() {
 						<div>
 							<div style={{ marginBottom: 8, color: 'var(--muted)' }}>Загружено: {fileNames.join(', ') || '—'}</div>
 							<div style={{ overflow: 'auto', border: '1px solid var(--border)', borderRadius: 8 }}>
-								<table style={{ width: '100%', borderCollapse: 'collapse' }}>
+								<table role="table" style={{ width: '100%', borderCollapse: 'collapse' }}>
 									<thead>
 										<tr style={{ background: 'var(--surface)' }}>
 											<th style={{ textAlign: 'left', padding: 8, borderBottom: '1px solid var(--border)' }}>Type</th>
@@ -52,14 +77,14 @@ export function ImportPage() {
 												<td style={{ padding: 8, borderBottom: '1px solid var(--border)', color: i === 2 ? 'var(--warning)' : 'var(--success)' }}>{i === 2 ? 'Warning' : 'OK'}</td>
 											</tr>
 										))}
-								</tbody>
-							</table>
+									</tbody>
+								</table>
+							</div>
+							<div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
+								<button onClick={() => setStep('errors')} style={{ background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', padding: '6px 10px', borderRadius: 6 }}>View Errors</button>
+								<button onClick={onApply} style={{ background: 'var(--primary)', color: 'white', border: '1px solid var(--border)', padding: '6px 10px', borderRadius: 6 }}>Применить</button>
+							</div>
 						</div>
-						<div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
-							<button onClick={() => setStep('errors')} style={{ background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', padding: '6px 10px', borderRadius: 6 }}>View Errors</button>
-							<button onClick={() => setStep('success')} style={{ background: 'var(--primary)', color: 'white', border: '1px solid var(--border)', padding: '6px 10px', borderRadius: 6 }}>Apply</button>
-						</div>
-					</div>
 					)}
 
 					{step === 'errors' && (
@@ -71,13 +96,13 @@ export function ImportPage() {
 							</ul>
 							<div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
 								<button onClick={() => setStep('preview')} style={{ background: 'var(--surface)', color: 'var(--text)', border: '1px solid var(--border)', padding: '6px 10px', borderRadius: 6 }}>Back</button>
-								<button onClick={() => setStep('success')} style={{ background: 'var(--primary)', color: 'white', border: '1px solid var(--border)', padding: '6px 10px', borderRadius: 6 }}>Apply with warnings</button>
+								<button onClick={onApply} style={{ background: 'var(--primary)', color: 'white', border: '1px solid var(--border)', padding: '6px 10px', borderRadius: 6 }}>Apply with warnings</button>
 							</div>
 						</div>
 					)}
 
 					{step === 'success' && (
-						<div style={{ color: 'var(--success)' }}>Импорт применён. Данные будут синхронизированы.</div>
+						<div style={{ color: 'var(--success)' }}>Импорт выполнен</div>
 					)}
 				</div>
 			</div>

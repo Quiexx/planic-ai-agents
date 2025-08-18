@@ -14,3 +14,17 @@
 
 ## 2025-08-15
 - PACK_0_SKELETON: зелёные тесты для SKEL-API-CONTRACT, SKEL-FRONT-SCAFFOLD и SKEL-DB-SCHEMA. Добавлен ADR-010 про 500 Error для `/recalc`, обновлён OpenAPI. Реализована начальная миграция `back/db/migrations/1700000000000-initial.ts` по `docs/03_Data_Model.sql` и прогнана на тестовой PostgreSQL (docker). UI-страницы получили a11y‑роли и вызовы fetch. Логи тестов сохранены в `artifacts/`. 
+
+## 2025-08-15
+- PACK_1_IMPORT — FP1-PROJECTS-CRUD: tests-green
+  - Back: added projects indexes in migration (`idx_projects_name`, `idx_projects_created_at`); updated test HTTP server to validate ProjectCreateRequest and stub GET/PUT by id
+  - Front: `HomePage` now supports loading/empty/error, search/sort/pagination; `ImportPage` a11y dropzone + apply posts `/projects/{id}/sync`
+  - ADR: `docs/adr/ADR-009-db-indexing-for-ui-search-and-filters.md` set to Accepted
+  - Artifacts:
+    - `artifacts/back-tests-PACK_1_IMPORT-tests-green-2025-08-15.log`
+    - `artifacts/front-tests-PACK_1_IMPORT-tests-green-2025-08-15.log`
+- PACK_1_IMPORT — FP1-CSV-IMPORT: tests-green
+  - Back: implemented CSV parsing with `csv-parse` (comma/semicolon, header synonyms) and warnings aggregation; `/projects/{id}/sync` uses parser in test server
+  - Artifacts:
+    - `artifacts/back-tests-PACK_1_IMPORT-sync-full-green-2025-08-15.log`
+    - `artifacts/warnings-sync-PACK_1_IMPORT-2025-08-15.json` 

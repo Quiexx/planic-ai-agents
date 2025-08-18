@@ -1,0 +1,164 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.runSync = runSync;
+const fs_1 = __importDefault(require("fs"));
+const path_1 = __importDefault(require("path"));
+const sync_1 = require("csv-parse/sync");
+const db_1 = require("../db");
+function readCsv(filePath) {
+    return fs_1.default.readFileSync(filePath, 'utf8');
+}
+async function fetchCsv(url) {
+    if (typeof globalThis.fetch !== 'function')
+        throw new Error('fetch is not available');
+    const res = await globalThis.fetch(url, { method: 'GET' });
+    if (!res.ok)
+        throw new Error(`Failed to fetch CSV: ${res.status}`);
+    return await res.text();
+}
+function detectDelimiter(text) {
+    const commas = (text.match(/,/g) || []).length;
+    const semicolons = (text.match(/;/g) || []).length;
+    return semicolons > commas ? ';' : ',';
+}
+function normalizeHeaders(headers) {
+    return headers.map((h) => {
+        const key = h.trim().toLowerCase().replace(/\s+/g, '_');
+        if (key === 'assigned_to' || key === 'assignee' || key === 'assigned')
+            return 'assigned_to';
+        if (key === 'assigned_to_full_name' || key === 'assignee_full_name')
+            return 'assigned_to_full_name';
+        if (key === 'user_story' || key === 'story_ref' || key === 'story')
+            return 'user_story';
+        if (key === 'plan_start' || key === 'plan_start_date')
+            return 'plan_start_date';
+        return key;
+    });
+}
+function parseCsv(text) {
+    const delimiter = detectDelimiter(text);
+    const rows = (0, sync_1.parse)(text, { delimiter, skip_empty_lines: true });
+    if (!Array.isArray(rows) || rows.length === 0)
+        return [];
+    const [headerRow, ...dataRows] = rows;
+    const headers = normalizeHeaders(headerRow);
+    return dataRows.map((row, idx) => {
+        const obj = {};
+        for (let i = 0; i < headers.length; i++) {
+            obj[headers[i]] = row[i];
+        }
+        obj.__csv_row = idx + 2; // header is row 1
+        return obj;
+    });
+}
+async function loadCsvRecords(relOrUrl, fallbackFileName) {
+    let source = relOrUrl || '';
+    let text;
+    if (relOrUrl && /^https?:\/\//i.test(relOrUrl)) {
+        text = await fetchCsv(relOrUrl);
+    }
+    else {
+        const filePath = relOrUrl && relOrUrl.trim() !== '' ? relOrUrl : path_1.default.resolve(process.cwd(), '../../examples/csv/', fallbackFileName);
+        source = filePath;
+        text = readCsv(filePath);
+    }
+    return { records: parseCsv(text), source };
+}
+function validateEpic(row) {
+    const warnings = [];
+    if (!row.id || !row.ref) {
+        warnings.push({ code: 'MISSING_KEYS', message: 'Epic missing id/ref', entityType: 'epic', csvRow: row.__csv_row });
+    }
+    return warnings;
+}
+function validateStory(row) {
+    const warnings = [];
+    if (!row.id || !row.ref)
+        warnings.push({ code: 'MISSING_KEYS', message: 'Story missing id/ref', entityType: 'story', csvRow: row.__csv_row });
+    return warnings;
+}
+function validateTask(row) {
+    const warnings = [];
+    if (!row.id || !row.ref)
+        warnings.push({ code: 'MISSING_KEYS', message: 'Task missing id/ref', entityType: 'task', csvRow: row.__csv_row });
+    if (!row.assigned_to_full_name && !row.assigned_to)
+        warnings.push({ code: 'UNKNOWN_ASSIGNEE', message: 'Assignee not found', entityType: 'task', csvRow: row.__csv_row });
+    return warnings;
+}
+async function persistRawCsv(ds, projectId, entityType, source, rows) {
+    for (const r of rows) {
+        await ds.query(`INSERT INTO raw_csv_rows(project_id, entity_type, source_file, row_data) VALUES ($1,$2,$3,$4)`, [projectId, entityType, source, JSON.stringify(r)]);
+    }
+}
+function sqlDate(val) {
+    if (!val)
+        return null;
+    const s = String(val).trim();
+    if (!s)
+        return null;
+    // Accept YYYY-MM-DD or ISO date-time
+    const d = new Date(s);
+    if (isNaN(d.getTime()))
+        return null;
+    return d.toISOString().slice(0, 10);
+}
+async function upsertEpics(ds, projectId, rows) {
+    for (const r of rows) {
+        if (!r.id || !r.ref)
+            continue;
+        await ds.query(`INSERT INTO epics(taiga_id, project_id, ref, subject, status, epics_order, plan_start_date, start_date, finish_date)
+			 VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+			 ON CONFLICT (taiga_id) DO UPDATE SET subject=EXCLUDED.subject, status=EXCLUDED.status, epics_order=EXCLUDED.epics_order, plan_start_date=EXCLUDED.plan_start_date, start_date=EXCLUDED.start_date, finish_date=EXCLUDED.finish_date`, [String(r.id), projectId, String(r.ref), String(r.subject || ''), r.status || null, r.epics_order || null, sqlDate(r.plan_start_date), sqlDate(r.start_date), sqlDate(r.finish_date)]);
+    }
+}
+async function upsertStories(ds, projectId, rows) {
+    for (const r of rows) {
+        if (!r.id || !r.ref)
+            continue;
+        await ds.query(`INSERT INTO userstories(taiga_id, project_id, ref, subject, status, sprint_order, plan_start_date, start_date, finish_date)
+			 VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+			 ON CONFLICT (taiga_id) DO UPDATE SET subject=EXCLUDED.subject, status=EXCLUDED.status, sprint_order=EXCLUDED.sprint_order, plan_start_date=EXCLUDED.plan_start_date, start_date=EXCLUDED.start_date, finish_date=EXCLUDED.finish_date`, [String(r.id), projectId, String(r.ref), String(r.subject || ''), r.status || null, r.sprint_order || null, sqlDate(r.plan_start_date), sqlDate(r.start_date), sqlDate(r.finish_date)]);
+    }
+}
+async function upsertTasks(ds, projectId, rows) {
+    for (const r of rows) {
+        if (!r.id || !r.ref)
+            continue;
+        await ds.query(`INSERT INTO tasks(taiga_id, project_id, ref, subject, user_story_ref, status, us_order, estimated_hours_min, estimated_hours_max, plan_start_date, start_date, finish_date)
+			 VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
+			 ON CONFLICT (taiga_id) DO UPDATE SET subject=EXCLUDED.subject, user_story_ref=EXCLUDED.user_story_ref, status=EXCLUDED.status, us_order=EXCLUDED.us_order, estimated_hours_min=EXCLUDED.estimated_hours_min, estimated_hours_max=EXCLUDED.estimated_hours_max, plan_start_date=EXCLUDED.plan_start_date, start_date=EXCLUDED.start_date, finish_date=EXCLUDED.finish_date`, [String(r.id), projectId, String(r.ref), String(r.subject || ''), r.user_story || null, r.status || null, r.taskboard_order || null, r.estimated_hours_min || null, r.estimated_hours_max || null, sqlDate(r.plan_start_date), sqlDate(r.start_date), sqlDate(r.finish_date)]);
+    }
+}
+async function runSync(options) {
+    const { records: epics, source: epicsSource } = await loadCsvRecords(options.epicsCsvUrl, 'epics.csv');
+    const { records: stories, source: storiesSource } = await loadCsvRecords(options.userstoriesCsvUrl, 'userstories.csv');
+    const { records: tasks, source: tasksSource } = await loadCsvRecords(options.tasksCsvUrl, 'tasks.csv');
+    const warnings = [];
+    for (const e of epics)
+        warnings.push(...validateEpic(e));
+    for (const s of stories)
+        warnings.push(...validateStory(s));
+    for (const t of tasks)
+        warnings.push(...validateTask(t));
+    // Persist to DB idempotently
+    const ds = await (0, db_1.getDataSource)();
+    await ds.transaction(async (trx) => {
+        // clear previous raw rows for project to keep idempotency of raw capture
+        await trx.query(`DELETE FROM raw_csv_rows WHERE project_id = $1`, [options.projectId]);
+        await persistRawCsv(trx, options.projectId, 'epic', epicsSource, epics);
+        await persistRawCsv(trx, options.projectId, 'story', storiesSource, stories);
+        await persistRawCsv(trx, options.projectId, 'task', tasksSource, tasks);
+        // upserts
+        await upsertEpics(trx, options.projectId, epics);
+        await upsertStories(trx, options.projectId, stories);
+        await upsertTasks(trx, options.projectId, tasks);
+    });
+    return {
+        imported: { epics: epics.length, userstories: stories.length, tasks: tasks.length },
+        deleted: { epics: 0, userstories: 0, tasks: 0 },
+        warnings
+    };
+}

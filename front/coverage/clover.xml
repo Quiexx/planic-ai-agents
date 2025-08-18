@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1755249422351" clover="3.2.0">
-  <project timestamp="1755249422351" name="All files">
-    <metrics statements="167" coveredstatements="151" conditionals="112" coveredconditionals="87" methods="55" coveredmethods="46" elements="334" coveredelements="284" complexity="0" loc="167" ncloc="167" packages="1" files="3" classes="3"/>
+<coverage generated="1755257828710" clover="3.2.0">
+  <project timestamp="1755257828710" name="All files">
+    <metrics statements="213" coveredstatements="188" conditionals="154" coveredconditionals="124" methods="72" coveredmethods="56" elements="439" coveredelements="368" complexity="0" loc="213" ncloc="213" packages="1" files="4" classes="4"/>
     <file name="Gantt.tsx" path="/home/andrey-lvov/7bits/planic 2/planic-cursor/front/src/pages/Gantt.tsx">
       <metrics statements="98" coveredstatements="86" conditionals="58" coveredconditionals="38" methods="31" coveredmethods="26"/>
       <line num="1" count="1" type="stmt"/>
@@ -104,15 +104,64 @@
       <line num="266" count="8" type="stmt"/>
     </file>
     <file name="Home.tsx" path="/home/andrey-lvov/7bits/planic 2/planic-cursor/front/src/pages/Home.tsx">
-      <metrics statements="8" coveredstatements="8" conditionals="1" coveredconditionals="1" methods="3" coveredmethods="3"/>
+      <metrics statements="31" coveredstatements="28" conditionals="18" coveredconditionals="17" methods="10" coveredmethods="8"/>
+      <line num="1" count="2" type="stmt"/>
+      <line num="3" count="2" type="stmt"/>
+      <line num="4" count="26" type="stmt"/>
+      <line num="5" count="25" type="stmt"/>
+      <line num="6" count="25" type="stmt"/>
+      <line num="7" count="25" type="stmt"/>
+      <line num="8" count="25" type="stmt"/>
+      <line num="9" count="25" type="stmt"/>
+      <line num="10" count="25" type="stmt"/>
+      <line num="13" count="10" type="stmt"/>
+      <line num="14" count="10" type="stmt"/>
+      <line num="15" count="10" type="stmt"/>
+      <line num="16" count="10" type="cond" truecount="2" falsecount="0"/>
+      <line num="17" count="10" type="stmt"/>
+      <line num="18" count="10" type="cond" truecount="1" falsecount="0"/>
+      <line num="19" count="2" type="stmt"/>
+      <line num="20" count="2" type="stmt"/>
+      <line num="21" count="2" type="stmt"/>
+      <line num="23" count="8" type="stmt"/>
+      <line num="24" count="8" type="cond" truecount="1" falsecount="1"/>
+      <line num="26" count="0" type="stmt"/>
+      <line num="27" count="0" type="stmt"/>
+      <line num="29" count="10" type="stmt"/>
+      <line num="33" count="25" type="stmt"/>
+      <line num="34" count="10" type="stmt"/>
+      <line num="38" count="25" type="stmt"/>
+      <line num="47" count="4" type="stmt"/>
+      <line num="48" count="1" type="stmt"/>
+      <line num="64" count="2" type="stmt"/>
+      <line num="77" count="0" type="stmt"/>
+      <line num="78" count="1" type="stmt"/>
+    </file>
+    <file name="Import.tsx" path="/home/andrey-lvov/7bits/planic 2/planic-cursor/front/src/pages/Import.tsx">
+      <metrics statements="23" coveredstatements="17" conditionals="25" coveredconditionals="21" methods="10" coveredmethods="5"/>
       <line num="1" count="1" type="stmt"/>
-      <line num="3" count="1" type="stmt"/>
-      <line num="8" count="1" type="stmt"/>
-      <line num="9" count="1" type="stmt"/>
-      <line num="10" count="1" type="stmt"/>
-      <line num="11" count="1" type="cond" truecount="1" falsecount="0"/>
+      <line num="5" count="1" type="stmt"/>
+      <line num="6" count="5" type="stmt"/>
+      <line num="7" count="5" type="stmt"/>
+      <line num="8" count="5" type="stmt"/>
+      <line num="11" count="1" type="cond" truecount="1" falsecount="1"/>
+      <line num="12" count="1" type="stmt"/>
       <line num="13" count="1" type="stmt"/>
-      <line num="26" count="2" type="stmt"/>
+      <line num="17" count="0" type="stmt"/>
+      <line num="22" count="1" type="cond" truecount="2" falsecount="0"/>
+      <line num="23" count="1" type="cond" truecount="2" falsecount="0"/>
+      <line num="24" count="1" type="stmt"/>
+      <line num="25" count="1" type="cond" truecount="2" falsecount="0"/>
+      <line num="26" count="1" type="stmt"/>
+      <line num="27" count="1" type="stmt"/>
+      <line num="28" count="1" type="stmt"/>
+      <line num="30" count="0" type="stmt"/>
+      <line num="34" count="5" type="stmt"/>
+      <line num="40" count="0" type="cond" truecount="2" falsecount="0"/>
+      <line num="49" count="0" type="cond" truecount="0" falsecount="1"/>
+      <line num="74" count="5" type="stmt"/>
+      <line num="84" count="0" type="stmt"/>
+      <line num="98" count="0" type="stmt"/>
     </file>
     <file name="Resources.tsx" path="/home/andrey-lvov/7bits/planic 2/planic-cursor/front/src/pages/Resources.tsx">
       <metrics statements="61" coveredstatements="57" conditionals="53" coveredconditionals="48" methods="21" coveredmethods="17"/>
