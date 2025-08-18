@@ -1,10 +1,27 @@
 ---
-description:
-- Статус tests-green возможен только при наличии:
-  - актуальных артефактов в `artifacts/`,
-  - покрытия ≥ порога,
-  - e2e тестов для всех пунктов DoD.
-- Пустые артефакты или несоответствие CHANGELOG → блокирующий дефект P1.
-- Вопросы по контексту (UI↔API↔DDL) всегда фиксируй в `docs/QUESTIONS.md`, даже если они кажутся очевидными.
+description: |
+  PLANIC — проектные правила. Всегда читать AGENTS.md. Работать по режимам и шагам строго.
+  Нельзя менять пороги/структуру, создавать новые документы без ADR, снимать моки вне implement.
+globs:
+  - "**/*"
 alwaysApply: true
 ---
+
+## Modes routing (FP=<id> mode=<stage>)
+- discovery: читать REQUIREMENTS.md, API.yaml, MODEL.sql, UX_MAP.md, TESTS.md; писать только QNA_DECISIONS.md, UX_MAP.md, WORKPLAN.yaml; Run/Edit кода — запрещено.
+- plan: читать WORKPLAN.yaml и UX_MAP.md; писать только WORKPLAN.yaml (+ ссылки в UX_MAP.md); Run/Edit — запрещено.
+- design-first: читать MODEL.sql, API.yaml, UX_MAP.md; писать QNA_DECISIONS.md (Question/GAP→ADR), UX_MAP.md, WORKPLAN.yaml; Run/Edit кода — запрещено.
+- tests-red: читать TESTS.md, UX_MAP.md, REQUIREMENTS.md, API.yaml; писать TESTS.md (UAT/BDD, RTM, план файлов), WORKPLAN.yaml; разрешён запуск тестов, код не править.
+- implement: bootstrap из TESTS.md (RTM), UAT/BDD, UX_MAP.md (CTA→Endpoint→State→Page→mock_status), затем API.yaml, MODEL.sql; править только front/src/** (требуемые pages/CTA), back/src/** (требуемые endpoints), UX_MAP.md; артефакты — в artifacts/<FP>/<date>/.
+- tests-green: запуск тестов, проверка порогов, сохранение coverage и logs; писать только WORKPLAN.yaml (рефлексия) и артефакты.
+- gate: использовать Acceptance/RTM из TESTS.md; проверять ADR/QNA_DECISIONS.md; собирать evidence/links.md; статус менять только при выполненных Gate и наличии ACK.
+
+## Evidence & ACK
+- Любой апдейт статуса в WORKPLAN.yaml требует артефактов (logs, coverage json-summary, demo-notes, links.md).
+- На стадиях из workflow.stakeholder_ack — обязателен ACK стейкхолдера; при отсутствии — отклонять и указать недостающее.
+
+## Prohibitions
+- Не изменять AGENTS.md, coverage thresholds, workflow.
+- Не создавать новые документы/папки, кроме артефактов; любая необходимость — через ADR в QNA_DECISIONS.md.
+- Не убирать моки со страниц вне implement и вне списка CTA/Pages FP в UX_MAP.md.
+- Web/MCP — выключены.

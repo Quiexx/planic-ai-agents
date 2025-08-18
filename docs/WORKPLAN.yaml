@@ -1,0 +1,28 @@
+# WORKPLAN — единственный источник правды по FP
+
+defaults:
+  coverage_thresholds:
+    back:  { lines: 0.60, functions: 0.50, branches: 0.45, statements: 0.60 }
+    front: { lines: 0.80, functions: 0.70, branches: 0.65, statements: 0.80 }
+
+feature_packs:
+  - id: FP001
+    title: <Название>
+    goal: <Измеримый результат>
+    priority: 1
+    status: proposed   # proposed | planned | discovery | design-first | tests-red | implement | gate | released
+    scope:
+      ctas: ["CTA-001", "CTA-00X"]   # см. UX_MAP.md
+      pages: ["src/pages/…", "…"]
+      endpoints: ["GET /api/…", "POST /api/…"]
+    acceptance:
+      items: ["…"]   # high-level acceptance из REQUIREMENTS.md/TESTS.md
+    risks: ["…"]
+    spikes: ["…"]
+    artifacts:
+      last_run_dir: null
+      required: ["logs/back-tests.log","logs/front-tests.log","coverage/coverage-back.json","coverage/coverage-front.json","evidence/demo-notes.txt","evidence/links.md"]
+    ack: null    # { by: "andrey", at: "YYYY-MM-DD", scope: "FP001:<stage>" }
+    reflection: null  # краткая заметка по этапу
+
+# Примечание: top-planned FP — первый с status=planned и наименьшим priority
