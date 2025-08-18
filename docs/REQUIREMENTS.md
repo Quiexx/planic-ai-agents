@@ -1,31 +1,46 @@
 # REQUIREMENTS
 
-> Scope: **проектный уровень**, без привязки к Feature Packs. Привязка FR→FP выполняется позднее в WORKPLAN/RTM.
+> Scope: проектный уровень. Стабильные идентификаторы FR‑00X/NFR‑00X. Привязка к Feature Packs делается позже (см. `WORKPLAN.yaml`, RTM в `TESTS.md`).
 
 ## 1. Scope & Goals
-- Product goal: …
-- In scope: …
-- Out of scope: …
+- Product goal: веб‑приложение для календарного и ресурсного планирования по данным Taiga (CSV + REST история статусов).
+- In scope (MVP): импорт CSV, синхронизация REST‑истории, расчёт плана, витрины Gantt/Resources, управление отсутствиями, управление проектами.
+- Out of scope (MVP): OAuth2/i18n/биллинг/интеграции, кроме Taiga.
 
 ## 2. Functional Requirements (FR)
-- FR-001: …  
-- FR-002: …  
-- FR-003: …
+- FR-001 Projects CRUD (минимум): создать проект, получить список/детали, обновить настройки проекта. Поля: `name`, `workingDays[7]`, `hoursPerWeek`, `estimationCoefficient`, `epicsCsvUrl`, `userstoriesCsvUrl`, `tasksCsvUrl`. Источник: API.yaml, ADR‑007.
+- FR-002 Project Sync: по кнопке и по расписанию ≤ 1/час на проект импортировать CSV (по сохранённым URL по умолчанию, с опциональным оверрайдом), подтянуть REST‑историю статусов (Taiga), выполнить идемпотентный upsert по `taiga_id`, пометить отсутствующие как soft‑deleted, вернуть `warnings[]`, при ошибках сети/БД — 5xx. Источник: ADR‑001, ADR‑004.
+- FR-003 Recalc: пересчитать план и агрегаты проекта. Источник: ADR‑003.
+- FR-004 Gantt API: выдавать работы в диапазоне дат `from/to` с полями: `type, ref, subject, assigneeLogin, assigneeName, status, estimatedHoursMin/Max, start, finish, bufferFinish`. Источник: API.yaml, ADR‑003.
+- FR-005 Resources API: агрегированная загрузка per‑user per‑day в диапазоне дат `from/to`. Источник: API.yaml, ADR‑003.
+- FR-006 Absences: создание отсутствий диапазоном дат (разворачивание по дням), чтение и удаление (диапазон/день). Используются в расчёте доступности. Источник: ADR‑008, API.yaml.
+- FR-007 Status mapping per project: хранить маппинг source‑status → canonical(`start`|`finish`) для расчёта фактических дат. Источник: ADR‑001, DDL.
+- FR-008 CSV parsing & synonyms: устойчивый CSV‑парсинг (BOM, `,`/`;`, пустые строки, relax rules), синонимы заголовков, большие числа/идентификаторы без потери точности. Источник: ADR‑002.
+- FR-009 Unified Errors & Partial Success: единая схема `Error { code, message, details? }`; `207` при частичном успехе на `/sync` и `warnings[]`. Источник: ADR‑004, ADR‑010.
 
 ## 3. Non-Functional Requirements (NFR)
-- NFR-Perf-001 (P95 latency): …  
-- NFR-Sec-001 (authn/authz): …  
-- NFR-Obs-001 (logs/metrics/tracing): …  
-- NFR-UX-001 (a11y/lighthouse): …
+- NFR-Perf-001 SLO: Sync ≤ 600 s; Recalc ≤ 120 s; рендер Gantt/Resources ≤ 1000 ms.
+- NFR-Perf-002 Диапазоны: максимальный диапазон витрин = 180 дней; серверные лимиты размера ответов — не вводим в MVP.
+- NFR-Data-001 Числа/идентификаторы: порядки/иды храним как `NUMERIC(20,0)`/строки; в API — строки; расчёт в UTC; даты ISO; дневная гранулярность. Источник: ADR‑002, SRS.
+- NFR-Rel-001 БД/ошибки: при недоступной БД/ошибках SQL — `5xx` (`db_unavailable`), «успешные» фолбэки запрещены; сервер падает без `DATABASE_URL`; readiness/health‑пробы.
+- NFR-Obs-001 Логи/метрики: явный лог ошибок категории `db`, метрика отказов write‑операций; предупреждения синка доступны UI. Источник: ADR‑004.
+- NFR-UX-001 Gantt/Resources: узкие непрерывные полосы, sticky хедеры/панель, имя исполнителя, календарный пикер.
 
 ## 4. Constraints & Assumptions
-- Tech stack constraints: …
-- External systems: …
-- Data constraints: …
+- Multi‑project инстанс; настройки (CSV URL, часы/нед, рабочие дни, коэффициент оценок, маппинг статусов) — per‑project. Источник: ADR‑001, ADR‑007.
+- Taiga REST history: каноничное время `created_at`; без пагинации; backoff 500/1000/2000 мс на 429/5xx, timeout 15с. Источник: ADR‑001.
+- Планировщик: запрет планирования в прошлое для неначатых; буфер отдельным слоем, ограничен дневной доступностью; наследование `plan_start_date`. Источник: ADR‑003.
+- Вне MVP: OAuth2/i18n/доп. интеграции, визуальные стрелки зависимостей, общий ресурсный план по всем проектам (экран/эндпоинт TBD).
 
 ## 5. Acceptance (high-level)
-- A-001 ↔ FR-00X: …
-- A-002 ↔ FR-00Y: …
+- A-001 ↔ FR-001: проект создаётся (201) и виден в списке; поля сохраняются. Ошибки валидации → 400. См. UAT‑001.
+- A-002 ↔ FR-002/FR-003: успешный `Sync(+Recalc)` → 200; частичный успех → 207 + `warnings[]`; ошибки сети/БД → 5xx. См. UAT‑002/UAT‑003.
+- A-003 ↔ FR-004/FR-005: Gantt/Resources возвращают данные в пределах `from/to`, полосы непрерывны, имена исполнителей отображаются. См. UAT‑004.
+- A-004 ↔ FR-006: CRUD отсутствий влияет на ресурсный план. См. UAT‑005.
 
 ## 6. Glossary
-- Term: definition
+- id (Taiga): глобально уникальный идентификатор сущности в Taiga; хранится как строка.
+- ref: уникальный идентификатор сущности в рамках проекта; уникален в паре (project_id, ref).
+- estimatedHoursMin/Max: оценки в часах; недостающая часть рассчитывается по коэффициенту проекта.
+- plan_start_date: нижняя граница старта работы (не раньше чем), наследуется вниз по иерархии.
+- bufferFinish: финиш буфера, вычисленный по правилу ADR‑003.
