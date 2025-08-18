@@ -58,3 +58,38 @@
 - Все пункты `11_Acceptance_Checklist.md` — ✅.
 - Тесты из `10_Testing_Strategy.md` — зелёные.
 - Приложены артефакты: скриншоты Gantt/Resource, JSON контрольных данных.
+
+## Evidence-Required Status Updates
+
+Любое изменение статуса фичи/pack на `tests-green` требует:
+
+- Приложить артефакты по шаблону имени (см. Artifacts Policy).
+- В отчёте указать: количество тестов (green/total), покрытия (lines/functions), ссылки на e2e-логи.
+- Автопроверка наличия ключевых тестов из DoD (см. DoD-Checks).
+- Статусы в `docs/PLAN/Workplan.yaml` редактируются **только** через итог отчёта Pack-Status.  
+  Автоматическое изменение другими агентами запрещено.
+
+---
+
+## Artifacts Policy
+
+Артефакты именуются строго по шаблону:
+
+- `artifacts/back-tests-<PACK_ID>-<YYYY-MM-DD>.log` — лог юнит/интеграционных/e2e тестов backend (не пустой).
+- `artifacts/front-tests-<PACK_ID>-<YYYY-MM-DD>.log` — лог тестов frontend (не пустой).
+- `artifacts/back-coverage-<PACK_ID>-<YYYY-MM-DD>.json` — отчёт покрытия backend.
+- `artifacts/front-coverage-<PACK_ID>-<YYYY-MM-DD>.json` — отчёт покрытия frontend.
+- Для обязательных e2e из DoD — отдельные логи:  
+  `artifacts/e2e-<feature-id>-<YYYY-MM-DD>.log`.
+
+---
+
+## DoD-Checks (автоматизируемые)
+
+Перед переводом пакета на `tests-green`:
+
+- [ ] FP1-PROJECTS-CRUD — e2e CRUD-логи присутствуют.
+- [ ] FP1-CSV-IMPORT — e2e на `POST /projects/{id}/sync` с `207` и `warnings[]`.
+- [ ] Покрытия: backend ≥ 60% lines / 50% functions; frontend ≥ 80% lines / 70% functions.
+- [ ] Логи **не пустые**, дата совпадает с текущим прогоном.
+- [ ] CHANGELOG отражает фактическое состояние, а не желаемое.

@@ -1,0 +1,49 @@
+# Rescue brief — PACK_1_IMPORT
+
+## Сводка несоответствий (DoD, CTA, артефакты, покрытия)
+- **DoD/Acceptance**: нет подтверждения по CTA‑цепочкам (UI Action → Endpoint → State) smoke‑тестами; не зафиксированы сценарии 207/warnings для `POST /projects/{projectId}/sync` и навигационные флоу для Add Project.
+- **Артефакты**:
+  - `artifacts/front-tests-PACK_1_IMPORT-tests-green-2025-08-15.log` — пустой файл (0 строк), при этом статус «tests‑green» был заявлен.
+  - Бэкенд «tests‑green»: coverage в артефакте `back-tests-PACK_1_IMPORT-tests-green-2025-08-15.log` показывает низкие значения (All files: Statements 8.19%, Lines 9.43%), что не соответствует целевым минимумам из `docs/10_Testing_Strategy.md`/`docs/GAPS.md`.
+  - Присутствует пример предупреждений `artifacts/warnings-sync-PACK_1_IMPORT-2025-08-15.json`, но нет привязки к e2e.
+- **Покрытие**:
+  - e2e (Nest): файл `artifacts/back-tests-PACK_1_IMPORT-nest-e2e-2025-08-15.log` фиксирует низкое покрытие модуля `src/sync/service.ts` (Statements 6.55%), что подтверждает отсутствие сценариев частичного успеха.
+- **Coverage Map**: связка UI → API задекларирована, но не подтверждена тестами.
+
+## Что сломано/отсутствует функционально
+- **Home → Add Project**: кнопка «Добавить проект» в `front/src/pages/Home.tsx` не имеет handler. По решению заказчика CTA должно вести на `/project/new` (формовый флоу), а не отправлять `POST /projects` напрямую; страницу следует убрать из общей навигации. Сейчас это не реализовано и не покрыто тестами.
+- **Import → Apply (207)**: отсутствуют e2e/интеграционные тесты, проверяющие частичный успех `POST /projects/{projectId}/sync` со статусом 207 и отображение `warnings[]` в UI; не проверяется возможность копирования `code/ref/csvRow`.
+
+## Корень проблем (процесс)
+- Обновление статусов пакета на «tests‑green» без полноценных артефактов (пустые логи, отсутствие отчётов покрытия на фронте/бэке с целевыми порогами).
+- Отсутствие обязательных CTA‑smoke тестов, привязывающих UI Actions к эндпоинтам и навигации (toasts/redirects).
+- Недостаточное покрытие критического пути «Import → Sync → 207 + warnings» и «Projects → Add Project → /project/new → POST /projects (201/400/401/5xx)».
+
+## Шаги спасения (Test‑First → Implement → Pack‑Status)
+1) Test‑First (задачи):
+   - Front (RTL):
+     - Home: наличие кнопки «Add Project», клик приводит к навигации на `/project/new`; далее submit формы вызывает `POST /projects`; UI отражает успех (toast + возврат/обновление списка) и ошибки (inline/toast), проверка навигации обязательна.
+     - Import: на клик «Apply» выполняется `POST /projects/{id}/sync`; при статусе 207 отображается баннер/таблица warnings, есть возможность скопировать `code/ref/csvRow` (использовать фикстуру из `artifacts/warnings-sync-*.json`).
+   - Back (e2e/integration):
+     - e2e: `POST /projects/{id}/sync` — сценарии 200 и 207 с `warnings[]` по схеме (`docs/04_API_Contract.yaml`).
+     - integration: `POST /projects` — 201 (успех), 400 (валидация), 401/5xx — задекларированы и проверены возвратом `Error`.
+2) Implement (минимально для прохождения тестов):
+   - Front: реализовать навигацию «Add Project → /project/new», обрабатку submit формы с вызовом `POST /projects`, тосты/индикаторы; для Import — обработать 207 и отрисовать warnings + copy.
+   - Back: обеспечить ответы по контракту (201/400/401/5xx для `/projects`, 200/207 для `/sync`) без изменения утверждённых схем (уточнения — через ADR/QUESTIONS, без правки OpenAPI до подтверждения).
+3) Pack‑Status (артефакты и отчётность):
+   - Сформировать и приложить артефакты: логи прогонов бек/фронт тестов, отчёты покрытия (target ≥ на Gate), примеры warnings.
+   - Именование логов — включать идентификатор пакета и время (`YYYY-MM-DD-HHMM`) [[memory:6292269]].
+   - Обновить `docs/Coverage.md` (UI Action Map) и `docs/RESCUE/PACK_1_IMPORT.md` секцией «Что сделано» после зелёных прогонов.
+
+## DoD проверки для закрытия спасения
+- CTA‑smoke: /projects → Add Project → (navigate) `/project/new` → Submit → POST /projects (201/400/401/5xx) — покрыто тестами (front RTL +, back integration +).
+- CTA‑smoke: /import → Apply → POST /projects/{id}/sync (200/207 + warnings с copy) — покрыто тестами (front RTL +, back e2e +).
+- Навигация/тосты: проверены в UI тестах согласно ответам.
+- Артефакты: полные логи прогонов и coverage‑отчёты, размещённые в `artifacts/*`, ссылки добавлены в CHANGELOG.
+- Coverage: целевые пороги выполнены для изменённых модулей (см. `docs/10_Testing_Strategy.md`).
+
+
+## Интеграция с процессом
+- Этот brief обязателен для Test-First, Implement и Pack-Status.
+- Все ответы в `docs/ANSWERS.md`, относящиеся к Rescue, должны закрывать GAPS/QUESTIONS и оформляться как ADR при необходимости.
+- Нельзя переводить PACK_1_IMPORT в `tests-green` без подтверждения выполнения DoD из этого документа.

@@ -72,3 +72,12 @@
 8) FP1-CSV-IMPORT (UI): Dropzone в UX помечена `role="button"` и label. В прототипе `ImportPage` инпут без явного label. Ок добавить label для a11y?
 9) FP1-CSV-IMPORT (API): Для частичного успеха ожидаем `207` и `warnings[]`. Подтвердите коды предупреждений (минимум: `MISSING_FIELD`, `UNKNOWN_ASSIGNEE`) на уровне схемы/конвенции.
 10) DB Indexes: Подтвердите имена индексов `idx_projects_name`, `idx_projects_created_at` как целевые для интеграционного теста.
+
+## [2025-08-18] #rescue-2025-08-18 — answered
+1) Подтверждено. См. ANSWERS.md#Ответы-на-#rescue-2025-08-18 и ADR `docs/adr/ADR-2025-08-18-projects-post-auth-and-sync-207-policy.md`.
+2) Подтверждено: навигация на `/project/new`. См. ANSWERS.md#Ответы-на-#rescue-2025-08-18 и ADR `docs/adr/ADR-2025-08-18-add-project-navigation-flow.md`.
+3) Подтверждено: требуем `201/400/401/5xx`. См. ANSWERS.md#Ответы-на-#rescue-2025-08-18 и ADR `docs/adr/ADR-2025-08-18-projects-post-auth-and-sync-207-policy.md`.
+4) Подтверждено: артефакты и пороги; именование с ID + временем. См. ANSWERS.md#Ответы-на-#rescue-2025-08-18 и ADR `docs/adr/ADR-2025-08-18-pack-status-artifacts-policy.md`.
+5) Подтверждено: нужны доп. проверки навигации/тостов. См. ANSWERS.md#Ответы-на-#rescue-2025-08-18.
+6) Подтверждено: 200 — «Импорт выполнен»; 207 — таблица warnings + copy. См. ANSWERS.md#Ответы-на-#rescue-2025-08-18 и ADR `docs/adr/ADR-2025-08-18-projects-post-auth-and-sync-207-policy.md`.
+7) Подтверждено: источник истины — `docs/Coverage.md`; `docs/UX/Coverage.md` удалён. См. ANSWERS.md#Ответы-на-#rescue-2025-08-18 и ADR `docs/adr/ADR-2025-08-18-coverage-doc-source-of-truth.md`.

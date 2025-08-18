@@ -141,3 +141,14 @@
 - Статус: закрыто
 - Ссылка на вопрос: QUESTIONS.md#tdd-2025-08-15
 - Ссылка на ответ: ANSWERS.md#Ответы-на-#tdd-2025-08-15
+
+## [2025-08-18] Тема: Rescue PACK_1_IMPORT (CTA, артефакты, 207)
+- Пробел (было): отсутствуют e2e/интеграционные тесты сценария 207 на `POST /projects/{projectId}/sync`; кнопка Home «Добавить проект» без handler; статусы «tests‑green» без полноценных артефактов.
+- Решено:
+  - CTA‑связки источником истины является `docs/Coverage.md`; дубликат из `docs/UX/Coverage.md` удалён. См. `docs/adr/ADR-2025-08-18-coverage-doc-source-of-truth.md`.
+  - Add Project: флоу через навигацию на `/project/new`, submit формы вызывает `POST /projects`, обработка 201/400/401/5xx. См. `docs/adr/ADR-2025-08-18-add-project-navigation-flow.md`.
+  - `/sync`: обязательные сценарии 200 и 207 + `warnings[]`, UI отображает таблицу предупреждений с возможностью копирования `code/ref/csvRow`. См. `docs/adr/ADR-2025-08-18-projects-post-auth-and-sync-207-policy.md`.
+  - Pack‑Status: артефакты и покрытия обязательны при смене статуса; именование логов с PACK ID и временем. См. `docs/adr/ADR-2025-08-18-pack-status-artifacts-policy.md`.
+- Статус: закрыто
+- Ссылка на вопрос: QUESTIONS.md#rescue-2025-08-18
+- Ссылка на ответ: ANSWERS.md#Ответы-на-#rescue-2025-08-18

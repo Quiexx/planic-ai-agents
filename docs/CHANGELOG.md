@@ -28,3 +28,12 @@
   - Artifacts:
     - `artifacts/back-tests-PACK_1_IMPORT-sync-full-green-2025-08-15.log`
     - `artifacts/warnings-sync-PACK_1_IMPORT-2025-08-15.json` 
+
+## 2025-08-18
+- Synced GAPS/QUESTIONS, created ADR for PACK_1_IMPORT (rescue):
+  - ADR-2025-08-18-coverage-doc-source-of-truth
+  - ADR-2025-08-18-add-project-navigation-flow
+  - ADR-2025-08-18-projects-post-auth-and-sync-207-policy
+  - ADR-2025-08-18-pack-status-artifacts-policy
+- Updated docs/Coverage.md as single source of truth; removed docs/UX/Coverage.md.
+- Updated docs/RESCUE/PACK_1_IMPORT.md with Integration with process section. 
