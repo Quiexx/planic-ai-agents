@@ -17,3 +17,14 @@
 - Каждая строка — единица возможной реализации.
 - Если страница частично реальная, ставим `mixed` и явно перечисляем, где моки остаются.
 - Источник соответствий CTA↔Endpoint — `docs-old/Coverage.md` и ADR‑2025‑08‑18 (Rescue). Фильтры `assigneeLogin/status/types` для Gantt/Resources в MVP не используются (см. ANSWERS 2025‑08‑15).
+
+### FP Assignment
+| CTA_ID | Page | Endpoint(s) | Assigned FP |
+|---|---|---|---|
+| CTA-001 | front/src/pages/Home.tsx | GET /projects | FP001 |
+| CTA-002 | front/src/pages/ProjectNew.tsx | POST /projects | FP001 |
+| CTA-003 | front/src/pages/Import.tsx | POST /projects/{projectId}/sync | FP002 |
+| CTA-004 | front/src/pages/Gantt.tsx | GET /projects/{projectId}/gantt | FP003 |
+| CTA-005 | front/src/pages/Resources.tsx | GET /projects/{projectId}/resources | FP004 |
+| CTA-006 | front/src/pages/Settings.tsx | POST/GET/DELETE /projects/{projectId}/absences | FP005 |
+| CTA-007 | front/src/pages/Import.tsx | POST /projects/{projectId}/recalc | FP006 |

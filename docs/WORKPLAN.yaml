@@ -6,6 +6,188 @@ defaults:
     front: { lines: 0.80, functions: 0.70, branches: 0.65, statements: 0.80 }
 
 feature_packs:
-  []
+  - id: FP001
+    title: Projects CRUD (MVP subset)
+    goal: Users can create a project and see it in the list on Home
+    priority: 1
+    status: proposed
+    scope:
+      ctas: [CTA-001, CTA-002]
+      pages:
+        - front/src/pages/Home.tsx
+        - front/src/pages/ProjectNew.tsx
+        - front/src/pages/Project.tsx
+      endpoints:
+        - GET /projects
+        - POST /projects
+        - GET /projects/{projectId}
+    acceptance:
+      - FR-001 (partial: create/list/detail); UAT-001; INT-projects-create; INT-projects-list
+    risks:
+      - Minimal: standard form validation and pagination
+    spikes: []
+    artifacts:
+      required:
+        - test-logs
+        - coverage-json-summary
+        - demo-notes
+        - links.md
+    ack: null
+    reflection: null
+
+  - id: FP002
+    title: Project Sync (+207 warnings UI)
+    goal: Import CSV and Taiga history with idempotent upsert; show warnings; allow toggling recalc flag in UI
+    priority: 2
+    status: proposed
+    scope:
+      ctas: [CTA-003]
+      pages:
+        - front/src/pages/Import.tsx
+      endpoints:
+        - POST /projects/{projectId}/sync
+    acceptance:
+      - FR-002; UAT-002; UAT-003; INT-sync-idempotent; INT-sync-warnings; UNIT-csv-parse; UNIT-retry
+    risks:
+      - CSV parsing robustness and header synonyms; network backoff/timeouts; large CSV sizes
+    spikes:
+      - Verify CSV header synonyms and BOM/semicolon handling against sample files
+    artifacts:
+      required:
+        - test-logs
+        - coverage-json-summary
+        - demo-notes
+        - links.md
+    ack: null
+    reflection: null
+
+  - id: FP006
+    title: Project Recalc (engine and endpoint)
+    goal: Recalculate plan and aggregates; expose explicit recalc endpoint and UI CTA
+    priority: 7
+    status: proposed
+    scope:
+      ctas: [CTA-007]
+      pages:
+        - front/src/pages/Import.tsx
+      endpoints:
+        - POST /projects/{projectId}/recalc
+    acceptance:
+      - FR-003; INT-recalc-success; UNIT-planner-cases
+    risks:
+      - Planning engine complexity, cycles detection, performance under wide ranges
+    spikes:
+      - Validate topological ordering and constraints handling on synthetic data
+    artifacts:
+      required:
+        - test-logs
+        - coverage-json-summary
+        - demo-notes
+        - links.md
+    ack: null
+    reflection: null
+
+  - id: FP003
+    title: Gantt View (read-only, range)
+    goal: Display continuous work bars in selected date range
+    priority: 4
+    status: proposed
+    scope:
+      ctas: [CTA-004]
+      pages:
+        - front/src/pages/Gantt.tsx
+      endpoints:
+        - GET /projects/{projectId}/gantt
+    acceptance:
+      - FR-004; UAT-004; INT-gantt-range; UNIT-planner-cases
+    risks:
+      - Performance in wide ranges (≤180 days per NFR); sticky headers UX
+    spikes: []
+    artifacts:
+      required:
+        - test-logs
+        - coverage-json-summary
+        - demo-notes
+        - links.md
+    ack: null
+    reflection: null
+
+  - id: FP004
+    title: Resources View (read-only, range)
+    goal: Show aggregated per-user per-day load within selected range
+    priority: 5
+    status: proposed
+    scope:
+      ctas: [CTA-005]
+      pages:
+        - front/src/pages/Resources.tsx
+      endpoints:
+        - GET /projects/{projectId}/resources
+    acceptance:
+      - FR-005; UAT-004; INT-resources-range
+    risks:
+      - Rendering performance with many users/days; sticky headers and left panel UX
+    spikes: []
+    artifacts:
+      required:
+        - test-logs
+        - coverage-json-summary
+        - demo-notes
+        - links.md
+    ack: null
+    reflection: null
+
+  - id: FP005
+    title: Absences CRUD (range create/list/delete)
+    goal: Create absences by date range; reflect in Resources; allow deletion
+    priority: 6
+    status: proposed
+    scope:
+      ctas: [CTA-006]
+      pages:
+        - front/src/pages/Settings.tsx
+      endpoints:
+        - POST /projects/{projectId}/absences
+        - GET /projects/{projectId}/absences
+        - DELETE /projects/{projectId}/absences
+    acceptance:
+      - FR-006; UAT-005; INT-absences-crud
+    risks:
+      - Page placement/UX for entering ranges; edge-cases of overlapping ranges
+    spikes:
+      - Decide target page and minimal UI flow for range input
+    artifacts:
+      required:
+        - test-logs
+        - coverage-json-summary
+        - demo-notes
+        - links.md
+    ack: null
+    reflection: null
+
+  - id: FP007
+    title: Project Settings (Update)
+    goal: Edit project settings via dedicated route and persist via API
+    priority: 3
+    status: proposed
+    scope:
+      ctas: []
+      pages:
+        - front/src/pages/Settings.tsx
+      endpoints:
+        - PUT /projects/{projectId}
+    acceptance:
+      - FR-001 (partial: update settings); INT-projects-update
+    risks:
+      - Validation edge-cases; consistency with sync defaults
+    spikes: []
+    artifacts:
+      required:
+        - test-logs
+        - coverage-json-summary
+        - demo-notes
+        - links.md
+    ack: null
+    reflection: null
 
 # Примечание: top-planned FP — первый с status=planned и наименьшим priority
