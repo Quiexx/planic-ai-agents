@@ -1,0 +1,115 @@
+
+> test
+> jest --config ./jest.config.ts --runInBand
+
+FAIL test/e2e/sync/sync.e2e-spec.ts
+  ● Test suite failed to run
+
+    [96mtest/setup.ts[0m:[93m1[0m:[93m39[0m - [91merror[0m[90m TS2307: [0mCannot find module '@nestjs/common' or its corresponding type declarations.
+
+    [7m1[0m import type { INestApplication } from '@nestjs/common';
+    [7m [0m [91m                                      ~~~~~~~~~~~~~~~~[0m
+
+FAIL test/unit/sync.service.spec.ts
+  ● Test suite failed to run
+
+    [96mtest/setup.ts[0m:[93m1[0m:[93m39[0m - [91merror[0m[90m TS2307: [0mCannot find module '@nestjs/common' or its corresponding type declarations.
+
+    [7m1[0m import type { INestApplication } from '@nestjs/common';
+    [7m [0m [91m                                      ~~~~~~~~~~~~~~~~[0m
+
+FAIL test/unit/skeleton/validator.spec.ts
+  ● Test suite failed to run
+
+    [96mtest/setup.ts[0m:[93m1[0m:[93m39[0m - [91merror[0m[90m TS2307: [0mCannot find module '@nestjs/common' or its corresponding type declarations.
+
+    [7m1[0m import type { INestApplication } from '@nestjs/common';
+    [7m [0m [91m                                      ~~~~~~~~~~~~~~~~[0m
+
+FAIL test/unit/projects/openapi-projects.spec.ts
+  ● Test suite failed to run
+
+    [96mtest/setup.ts[0m:[93m1[0m:[93m39[0m - [91merror[0m[90m TS2307: [0mCannot find module '@nestjs/common' or its corresponding type declarations.
+
+    [7m1[0m import type { INestApplication } from '@nestjs/common';
+    [7m [0m [91m                                      ~~~~~~~~~~~~~~~~[0m
+
+FAIL test/integration/skeleton/migrations.spec.ts
+  ● Test suite failed to run
+
+    [96mtest/setup.ts[0m:[93m1[0m:[93m39[0m - [91merror[0m[90m TS2307: [0mCannot find module '@nestjs/common' or its corresponding type declarations.
+
+    [7m1[0m import type { INestApplication } from '@nestjs/common';
+    [7m [0m [91m                                      ~~~~~~~~~~~~~~~~[0m
+
+FAIL test/integration/projects/indexes.spec.ts
+  ● Test suite failed to run
+
+    [96mtest/setup.ts[0m:[93m1[0m:[93m39[0m - [91merror[0m[90m TS2307: [0mCannot find module '@nestjs/common' or its corresponding type declarations.
+
+    [7m1[0m import type { INestApplication } from '@nestjs/common';
+    [7m [0m [91m                                      ~~~~~~~~~~~~~~~~[0m
+
+FAIL test/e2e/skeleton/openapi.e2e-spec.ts
+  ● Test suite failed to run
+
+    [96mtest/setup.ts[0m:[93m1[0m:[93m39[0m - [91merror[0m[90m TS2307: [0mCannot find module '@nestjs/common' or its corresponding type declarations.
+
+    [7m1[0m import type { INestApplication } from '@nestjs/common';
+    [7m [0m [91m                                      ~~~~~~~~~~~~~~~~[0m
+
+FAIL test/e2e/projects/projects.e2e-spec.ts
+  ● Test suite failed to run
+
+    [96mtest/setup.ts[0m:[93m1[0m:[93m39[0m - [91merror[0m[90m TS2307: [0mCannot find module '@nestjs/common' or its corresponding type declarations.
+
+    [7m1[0m import type { INestApplication } from '@nestjs/common';
+    [7m [0m [91m                                      ~~~~~~~~~~~~~~~~[0m
+
+Failed to collect coverage from /home/andrey-lvov/7bits/planic 2/planic-cursor/back/src/app.module.ts
+ERROR: [96msrc/app.module.ts[0m:[93m1[0m:[93m24[0m - [91merror[0m[90m TS2307: [0mCannot find module '@nestjs/common' or its corresponding type declarations.
+
+[7m1[0m import { Module } from '@nestjs/common';
+[7m [0m [91m                       ~~~~~~~~~~~~~~~~[0m
+STACK: 
+Failed to collect coverage from /home/andrey-lvov/7bits/planic 2/planic-cursor/back/src/db.ts
+ERROR: [96msrc/db.ts[0m:[93m1[0m:[93m28[0m - [91merror[0m[90m TS2307: [0mCannot find module 'typeorm' or its corresponding type declarations.
+
+[7m1[0m import { DataSource } from 'typeorm';
+[7m [0m [91m                           ~~~~~~~~~[0m
+STACK: 
+Failed to collect coverage from /home/andrey-lvov/7bits/planic 2/planic-cursor/back/src/main.ts
+ERROR: [96msrc/main.ts[0m:[93m1[0m:[93m29[0m - [91merror[0m[90m TS2307: [0mCannot find module '@nestjs/core' or its corresponding type declarations.
+
+[7m1[0m import { NestFactory } from '@nestjs/core';
+[7m [0m [91m                            ~~~~~~~~~~~~~~[0m
+STACK: 
+Failed to collect coverage from /home/andrey-lvov/7bits/planic 2/planic-cursor/back/src/projects.controller.ts
+ERROR: [96msrc/projects.controller.ts[0m:[93m1[0m:[93m85[0m - [91merror[0m[90m TS2307: [0mCannot find module '@nestjs/common' or its corresponding type declarations.
+
+[7m1[0m import { BadRequestException, Body, Controller, Get, Param, Post, Put, Query } from '@nestjs/common';
+[7m [0m [91m                                                                                    ~~~~~~~~~~~~~~~~[0m
+STACK: 
+Failed to collect coverage from /home/andrey-lvov/7bits/planic 2/planic-cursor/back/src/sync/service.ts
+ERROR: [96msrc/sync/service.ts[0m:[93m3[0m:[93m23[0m - [91merror[0m[90m TS2307: [0mCannot find module 'csv-parse/sync' or its corresponding type declarations.
+
+[7m3[0m import { parse } from 'csv-parse/sync';
+[7m [0m [91m                      ~~~~~~~~~~~~~~~~[0m
+STACK: 
+----------|---------|----------|---------|---------|-------------------
+File      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------|---------|----------|---------|---------|-------------------
+All files |       0 |        0 |       0 |       0 |                   
+----------|---------|----------|---------|---------|-------------------
+Test Suites: 8 failed, 8 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        2.263 s
+Ran all test suites.
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /home/andrey-lvov/7bits/planic 2/planic-cursor/back
+npm error workspace planic-back
+npm error location /home/andrey-lvov/7bits/planic 2/planic-cursor/back
+npm error command failed
+npm error command sh -c jest --config ./jest.config.ts --runInBand

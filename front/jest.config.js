@@ -1,6 +1,9 @@
 module.exports = {
     transform: { "^.+\\.tsx?$": "ts-jest" },
     testEnvironment: "jsdom",
-    testMatch: ["**/?(*.)+(spec|test).[tj]s?(x)"]
+    testMatch: ["**/?(*.)+(spec|test).[tj]s?(x)"],
+    collectCoverage: true,
+    collectCoverageFrom: ["src/**/*.{ts,tsx}"],
+    coveragePathIgnorePatterns: ["/__tests__/"],
   };
   

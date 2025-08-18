@@ -4,7 +4,7 @@
     "scripts": {
         "dev": "nest start --watch",
         "build": "nest build",
-        "test": "jest --runInBand",
+        "test": "jest --config ./jest.config.ts --runInBand",
         "test:e2e": "jest --config ./test/jest-e2e.json",
         "lint": "eslint \"**/*.{ts,tsx,js,jsx}\" --no-error-on-unmatched-pattern",
         "migrate": "ts-node --esm scripts/migrate-dev.ts",

@@ -1,0 +1,530 @@
+
+> test
+> jest --runInBand
+
+FAIL src/__tests__/projects/add-project.cta.test.tsx
+  ● Test suite failed to run
+
+    SyntaxError: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+        at String.match (<anonymous>)
+
+      2 | import { render, screen } from '@testing-library/react';
+      3 | import userEvent from '@testing-library/user-event';
+    > 4 | import App from '../../App';
+        | ^
+      5 |
+      6 | describe('PACK_1_IMPORT — Add Project CTA (UI → API)', () => {
+      7 | 	it('element exists and accessible; click calls handler; handler triggers POST /projects; UI updates', async () => {
+
+      at ../node_modules/@jest/transform/build/shouldInstrument.js:146:66
+          at Array.some (<anonymous>)
+      at shouldInstrument (../node_modules/@jest/transform/build/shouldInstrument.js:146:39)
+      at ScriptTransformer.transform (../node_modules/@jest/transform/build/ScriptTransformer.js:720:37)
+      at Object.<anonymous> (src/__tests__/projects/add-project.cta.test.tsx:4:1)
+
+FAIL src/__tests__/skeleton/ui-skeleton.test.tsx
+  ● Test suite failed to run
+
+    SyntaxError: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+        at String.match (<anonymous>)
+
+      2 | import { render, screen } from '@testing-library/react';
+      3 | import userEvent from '@testing-library/user-event';
+    > 4 | import { HomePage } from '../../pages/Home';
+        | ^
+      5 | import { GanttPage } from '../../pages/Gantt';
+      6 | import { ResourcesPage } from '../../pages/Resources';
+      7 |
+
+      at ../node_modules/@jest/transform/build/shouldInstrument.js:146:66
+          at Array.some (<anonymous>)
+      at shouldInstrument (../node_modules/@jest/transform/build/shouldInstrument.js:146:39)
+      at ScriptTransformer.transform (../node_modules/@jest/transform/build/ScriptTransformer.js:720:37)
+      at Object.<anonymous> (src/__tests__/skeleton/ui-skeleton.test.tsx:4:1)
+
+FAIL src/__tests__/projects/projects-list.test.tsx
+  ● Test suite failed to run
+
+    SyntaxError: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+        at String.match (<anonymous>)
+
+      2 | import { render, screen, waitFor } from '@testing-library/react';
+      3 | import userEvent from '@testing-library/user-event';
+    > 4 | import { HomePage } from '../../pages/Home';
+        | ^
+      5 |
+      6 | // PACK_1_IMPORT — Projects CRUD (UI list): loading/empty/error/success; filters/sort/pagination
+      7 | // API mocks strictly per OpenAPI
+
+      at ../node_modules/@jest/transform/build/shouldInstrument.js:146:66
+          at Array.some (<anonymous>)
+      at shouldInstrument (../node_modules/@jest/transform/build/shouldInstrument.js:146:39)
+      at ScriptTransformer.transform (../node_modules/@jest/transform/build/ScriptTransformer.js:720:37)
+      at Object.<anonymous> (src/__tests__/projects/projects-list.test.tsx:4:1)
+
+FAIL src/__tests__/import/import-flow.test.tsx
+  ● Test suite failed to run
+
+    SyntaxError: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+        at String.match (<anonymous>)
+
+      2 | import { render, screen } from '@testing-library/react';
+      3 | import userEvent from '@testing-library/user-event';
+    > 4 | import { ImportPage } from '../../pages/Import';
+        | ^
+      5 |
+      6 | // PACK_1_IMPORT — Import UI: idle/preview/errors/success; A11y dropzone; interaction calls /projects/{id}/sync
+      7 |
+
+      at ../node_modules/@jest/transform/build/shouldInstrument.js:146:66
+          at Array.some (<anonymous>)
+      at shouldInstrument (../node_modules/@jest/transform/build/shouldInstrument.js:146:39)
+      at ScriptTransformer.transform (../node_modules/@jest/transform/build/ScriptTransformer.js:720:37)
+      at Object.<anonymous> (src/__tests__/import/import-flow.test.tsx:4:1)
+
+PASS src/App.spec.tsx
+Failed to collect coverage from /home/andrey-lvov/7bits/planic 2/planic-cursor/front/src/App.tsx
+ERROR: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+STACK: SyntaxError: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+    at String.match (<anonymous>)
+    at /home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/transform/build/shouldInstrument.js:146:66
+    at Array.some (<anonymous>)
+    at shouldInstrument (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/transform/build/shouldInstrument.js:146:39)
+    at generateEmptyCoverage (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/generateEmptyCoverage.js:98:41)
+    at Object.worker (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageWorker.js:80:45)
+    at /home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:257:39
+    at Array.map (<anonymous>)
+    at CoverageReporter._addUntestedFiles (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:245:35)
+    at CoverageReporter.onRunComplete (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:171:16)
+    at ReporterDispatcher.onRunComplete (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/ReporterDispatcher.js:71:24)
+    at TestScheduler.scheduleTests (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/TestScheduler.js:306:5)
+    at runJest (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/runJest.js:367:19)
+    at _run10000 (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/cli/index.js:343:7)
+    at runCLI (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/cli/index.js:198:3)
+    at Object.run (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/jest-cli/build/run.js:130:37)
+Failed to collect coverage from /home/andrey-lvov/7bits/planic 2/planic-cursor/front/src/main.tsx
+ERROR: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+STACK: SyntaxError: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+    at String.match (<anonymous>)
+    at /home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/transform/build/shouldInstrument.js:146:66
+    at Array.some (<anonymous>)
+    at shouldInstrument (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/transform/build/shouldInstrument.js:146:39)
+    at generateEmptyCoverage (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/generateEmptyCoverage.js:98:41)
+    at Object.worker (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageWorker.js:80:45)
+    at /home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:257:39
+    at Array.map (<anonymous>)
+    at CoverageReporter._addUntestedFiles (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:245:35)
+    at CoverageReporter.onRunComplete (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:171:16)
+    at ReporterDispatcher.onRunComplete (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/ReporterDispatcher.js:71:24)
+    at TestScheduler.scheduleTests (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/TestScheduler.js:306:5)
+    at runJest (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/runJest.js:367:19)
+    at _run10000 (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/cli/index.js:343:7)
+    at runCLI (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/cli/index.js:198:3)
+    at Object.run (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/jest-cli/build/run.js:130:37)
+Failed to collect coverage from /home/andrey-lvov/7bits/planic 2/planic-cursor/front/src/pages/Gantt.tsx
+ERROR: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+STACK: SyntaxError: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+    at String.match (<anonymous>)
+    at /home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/transform/build/shouldInstrument.js:146:66
+    at Array.some (<anonymous>)
+    at shouldInstrument (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/transform/build/shouldInstrument.js:146:39)
+    at generateEmptyCoverage (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/generateEmptyCoverage.js:98:41)
+    at Object.worker (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageWorker.js:80:45)
+    at /home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:257:39
+    at Array.map (<anonymous>)
+    at CoverageReporter._addUntestedFiles (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:245:35)
+    at CoverageReporter.onRunComplete (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:171:16)
+    at ReporterDispatcher.onRunComplete (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/ReporterDispatcher.js:71:24)
+    at TestScheduler.scheduleTests (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/TestScheduler.js:306:5)
+    at runJest (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/runJest.js:367:19)
+    at _run10000 (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/cli/index.js:343:7)
+    at runCLI (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/cli/index.js:198:3)
+    at Object.run (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/jest-cli/build/run.js:130:37)
+Failed to collect coverage from /home/andrey-lvov/7bits/planic 2/planic-cursor/front/src/pages/GlobalSettings.tsx
+ERROR: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+STACK: SyntaxError: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+    at String.match (<anonymous>)
+    at /home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/transform/build/shouldInstrument.js:146:66
+    at Array.some (<anonymous>)
+    at shouldInstrument (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/transform/build/shouldInstrument.js:146:39)
+    at generateEmptyCoverage (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/generateEmptyCoverage.js:98:41)
+    at Object.worker (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageWorker.js:80:45)
+    at /home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:257:39
+    at Array.map (<anonymous>)
+    at CoverageReporter._addUntestedFiles (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:245:35)
+    at CoverageReporter.onRunComplete (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:171:16)
+    at ReporterDispatcher.onRunComplete (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/ReporterDispatcher.js:71:24)
+    at TestScheduler.scheduleTests (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/TestScheduler.js:306:5)
+    at runJest (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/runJest.js:367:19)
+    at _run10000 (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/cli/index.js:343:7)
+    at runCLI (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/cli/index.js:198:3)
+    at Object.run (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/jest-cli/build/run.js:130:37)
+Failed to collect coverage from /home/andrey-lvov/7bits/planic 2/planic-cursor/front/src/pages/Home.tsx
+ERROR: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+STACK: SyntaxError: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+    at String.match (<anonymous>)
+    at /home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/transform/build/shouldInstrument.js:146:66
+    at Array.some (<anonymous>)
+    at shouldInstrument (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/transform/build/shouldInstrument.js:146:39)
+    at generateEmptyCoverage (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/generateEmptyCoverage.js:98:41)
+    at Object.worker (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageWorker.js:80:45)
+    at /home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:257:39
+    at Array.map (<anonymous>)
+    at CoverageReporter._addUntestedFiles (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:245:35)
+    at CoverageReporter.onRunComplete (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:171:16)
+    at ReporterDispatcher.onRunComplete (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/ReporterDispatcher.js:71:24)
+    at TestScheduler.scheduleTests (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/TestScheduler.js:306:5)
+    at runJest (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/runJest.js:367:19)
+    at _run10000 (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/cli/index.js:343:7)
+    at runCLI (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/cli/index.js:198:3)
+    at Object.run (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/jest-cli/build/run.js:130:37)
+Failed to collect coverage from /home/andrey-lvov/7bits/planic 2/planic-cursor/front/src/pages/Import.tsx
+ERROR: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+STACK: SyntaxError: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+    at String.match (<anonymous>)
+    at /home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/transform/build/shouldInstrument.js:146:66
+    at Array.some (<anonymous>)
+    at shouldInstrument (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/transform/build/shouldInstrument.js:146:39)
+    at generateEmptyCoverage (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/generateEmptyCoverage.js:98:41)
+    at Object.worker (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageWorker.js:80:45)
+    at /home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:257:39
+    at Array.map (<anonymous>)
+    at CoverageReporter._addUntestedFiles (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:245:35)
+    at CoverageReporter.onRunComplete (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:171:16)
+    at ReporterDispatcher.onRunComplete (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/ReporterDispatcher.js:71:24)
+    at TestScheduler.scheduleTests (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/TestScheduler.js:306:5)
+    at runJest (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/runJest.js:367:19)
+    at _run10000 (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/cli/index.js:343:7)
+    at runCLI (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/cli/index.js:198:3)
+    at Object.run (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/jest-cli/build/run.js:130:37)
+Failed to collect coverage from /home/andrey-lvov/7bits/planic 2/planic-cursor/front/src/pages/ProjectNew.tsx
+ERROR: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+STACK: SyntaxError: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+    at String.match (<anonymous>)
+    at /home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/transform/build/shouldInstrument.js:146:66
+    at Array.some (<anonymous>)
+    at shouldInstrument (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/transform/build/shouldInstrument.js:146:39)
+    at generateEmptyCoverage (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/generateEmptyCoverage.js:98:41)
+    at Object.worker (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageWorker.js:80:45)
+    at /home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:257:39
+    at Array.map (<anonymous>)
+    at CoverageReporter._addUntestedFiles (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:245:35)
+    at CoverageReporter.onRunComplete (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:171:16)
+    at ReporterDispatcher.onRunComplete (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/ReporterDispatcher.js:71:24)
+    at TestScheduler.scheduleTests (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/TestScheduler.js:306:5)
+    at runJest (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/runJest.js:367:19)
+    at _run10000 (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/cli/index.js:343:7)
+    at runCLI (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/cli/index.js:198:3)
+    at Object.run (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/jest-cli/build/run.js:130:37)
+Failed to collect coverage from /home/andrey-lvov/7bits/planic 2/planic-cursor/front/src/pages/Resources.tsx
+ERROR: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+STACK: SyntaxError: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+    at String.match (<anonymous>)
+    at /home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/transform/build/shouldInstrument.js:146:66
+    at Array.some (<anonymous>)
+    at shouldInstrument (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/transform/build/shouldInstrument.js:146:39)
+    at generateEmptyCoverage (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/generateEmptyCoverage.js:98:41)
+    at Object.worker (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageWorker.js:80:45)
+    at /home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:257:39
+    at Array.map (<anonymous>)
+    at CoverageReporter._addUntestedFiles (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:245:35)
+    at CoverageReporter.onRunComplete (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:171:16)
+    at ReporterDispatcher.onRunComplete (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/ReporterDispatcher.js:71:24)
+    at TestScheduler.scheduleTests (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/TestScheduler.js:306:5)
+    at runJest (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/runJest.js:367:19)
+    at _run10000 (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/cli/index.js:343:7)
+    at runCLI (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/cli/index.js:198:3)
+    at Object.run (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/jest-cli/build/run.js:130:37)
+Failed to collect coverage from /home/andrey-lvov/7bits/planic 2/planic-cursor/front/src/pages/Settings.tsx
+ERROR: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+STACK: SyntaxError: Invalid regular expression: /**/__tests__/**/: Nothing to repeat
+    at String.match (<anonymous>)
+    at /home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/transform/build/shouldInstrument.js:146:66
+    at Array.some (<anonymous>)
+    at shouldInstrument (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/transform/build/shouldInstrument.js:146:39)
+    at generateEmptyCoverage (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/generateEmptyCoverage.js:98:41)
+    at Object.worker (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageWorker.js:80:45)
+    at /home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:257:39
+    at Array.map (<anonymous>)
+    at CoverageReporter._addUntestedFiles (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:245:35)
+    at CoverageReporter.onRunComplete (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/reporters/build/CoverageReporter.js:171:16)
+    at ReporterDispatcher.onRunComplete (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/ReporterDispatcher.js:71:24)
+    at TestScheduler.scheduleTests (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/TestScheduler.js:306:5)
+    at runJest (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/runJest.js:367:19)
+    at _run10000 (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/cli/index.js:343:7)
+    at runCLI (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/@jest/core/build/cli/index.js:198:3)
+    at Object.run (/home/andrey-lvov/7bits/planic 2/planic-cursor/node_modules/jest-cli/build/run.js:130:37)
+----------|---------|----------|---------|---------|-------------------
+File      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------|---------|----------|---------|---------|-------------------
+All files |       0 |        0 |       0 |       0 |                   
+----------|---------|----------|---------|---------|-------------------
+
+Test Suites: 4 failed, 1 passed, 5 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        7.03 s
+Ran all test suites.
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /home/andrey-lvov/7bits/planic 2/planic-cursor/front
+npm error workspace planic-front
+npm error location /home/andrey-lvov/7bits/planic 2/planic-cursor/front
+npm error command failed
+npm error command sh -c jest --runInBand
+
+> test
+> jest --runInBand
+
+PASS src/App.spec.tsx
+PASS src/__tests__/skeleton/ui-skeleton.test.tsx
+  ● Console
+
+    console.error
+      Warning: An update to HomePage inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at useState (/home/andrey-lvov/7bits/planic 2/planic-cursor/front/src/pages/Home.tsx:4:34)
+
+      17 | 			const res = await (globalThis as any).fetch(`/projects?${q.toString()}`);
+      18 | 			if (!res?.ok) {
+    > 19 | 				setItems([]);
+         | 				^
+      20 | 				setError('Ошибка загрузки');
+      21 | 				return;
+      22 | 			}
+
+      at printWarning (../node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (../node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (../node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (../node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (../node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at setItems (src/pages/Home.tsx:19:5)
+
+    console.error
+      Warning: An update to HomePage inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at useState (/home/andrey-lvov/7bits/planic 2/planic-cursor/front/src/pages/Home.tsx:4:34)
+
+      18 | 			if (!res?.ok) {
+      19 | 				setItems([]);
+    > 20 | 				setError('Ошибка загрузки');
+         | 				^
+      21 | 				return;
+      22 | 			}
+      23 | 			const data = await res.json();
+
+      at printWarning (../node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (../node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (../node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (../node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (../node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at setError (src/pages/Home.tsx:20:5)
+
+    console.error
+      Warning: An update to HomePage inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at useState (/home/andrey-lvov/7bits/planic 2/planic-cursor/front/src/pages/Home.tsx:4:34)
+
+      27 | 			setError('Ошибка загрузки');
+      28 | 		} finally {
+    > 29 | 			setLoading(false);
+         | 			^
+      30 | 		}
+      31 | 	}
+      32 |
+
+      at printWarning (../node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (../node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (../node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (../node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (../node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at setLoading (src/pages/Home.tsx:29:4)
+
+PASS src/__tests__/projects/projects-list.test.tsx
+FAIL src/__tests__/projects/add-project.cta.test.tsx
+  ● PACK_1_IMPORT — Add Project CTA (UI → API) › element exists and accessible; click calls handler; handler triggers POST /projects; UI updates
+
+    Property `fetch` does not exist in the provided object
+
+       7 | 	it('element exists and accessible; click calls handler; handler triggers POST /projects; UI updates', async () => {
+       8 | 		const user = userEvent.setup();
+    >  9 | 		const fetchSpy = jest.spyOn(global as any, 'fetch').mockResolvedValue({ ok: true, status: 201, json: async () => ({ id: 'pX', name: 'Demo' }) } as any);
+         | 		                      ^
+      10 |
+      11 | 		render(<App />);
+      12 |
+
+      at ModuleMocker.spyOn (../node_modules/jest-mock/build/index.js:731:13)
+      at Object.<anonymous> (src/__tests__/projects/add-project.cta.test.tsx:9:25)
+
+PASS src/__tests__/import/import-flow.test.tsx
+---------------------|---------|----------|---------|---------|-----------------------
+File                 | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s     
+---------------------|---------|----------|---------|---------|-----------------------
+All files            |   62.46 |    56.62 |   47.45 |   62.26 |                       
+ src                 |   14.51 |        0 |       0 |   15.78 |                       
+  App.tsx            |   16.36 |        0 |       0 |      18 | 11-45,49-130          
+  main.tsx           |       0 |        0 |     100 |       0 | 1-10                  
+ src/pages           |   72.27 |    70.45 |    54.9 |   72.11 |                       
+  Gantt.tsx          |   86.08 |    65.51 |   83.87 |   87.75 | 47-53,155-160,209,218 
+  GlobalSettings.tsx |   15.38 |        0 |       0 |   15.38 | 4-49                  
+  Home.tsx           |   87.87 |    94.44 |      80 |   90.32 | 26-27,77              
+  Import.tsx         |   69.23 |       84 |      50 |   73.91 | 17,30,40-49,84-98     
+  ProjectNew.tsx     |    12.5 |        0 |       0 |    12.5 | 4-40                  
+  Resources.tsx      |   94.36 |    90.56 |   80.95 |   93.44 | 78,81-83              
+  Settings.tsx       |    6.89 |        0 |       0 |     7.4 | 4-121                 
+---------------------|---------|----------|---------|---------|-----------------------
+
+Test Suites: 1 failed, 4 passed, 5 total
+Tests:       1 failed, 11 passed, 12 total
+Snapshots:   0 total
+Time:        12.705 s
+Ran all test suites.
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /home/andrey-lvov/7bits/planic 2/planic-cursor/front
+npm error workspace planic-front
+npm error location /home/andrey-lvov/7bits/planic 2/planic-cursor/front
+npm error command failed
+npm error command sh -c jest --runInBand
+
+> test
+> jest --runInBand
+
+PASS src/__tests__/projects/add-project.cta.test.tsx
+PASS src/__tests__/skeleton/ui-skeleton.test.tsx
+  ● Console
+
+    console.error
+      Warning: An update to HomePage inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at useState (/home/andrey-lvov/7bits/planic 2/planic-cursor/front/src/pages/Home.tsx:4:34)
+
+      17 | 			const res = await (globalThis as any).fetch(`/projects?${q.toString()}`);
+      18 | 			if (!res?.ok) {
+    > 19 | 				setItems([]);
+         | 				^
+      20 | 				setError('Ошибка загрузки');
+      21 | 				return;
+      22 | 			}
+
+      at printWarning (../node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (../node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (../node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (../node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (../node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at setItems (src/pages/Home.tsx:19:5)
+
+    console.error
+      Warning: An update to HomePage inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at useState (/home/andrey-lvov/7bits/planic 2/planic-cursor/front/src/pages/Home.tsx:4:34)
+
+      18 | 			if (!res?.ok) {
+      19 | 				setItems([]);
+    > 20 | 				setError('Ошибка загрузки');
+         | 				^
+      21 | 				return;
+      22 | 			}
+      23 | 			const data = await res.json();
+
+      at printWarning (../node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (../node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (../node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (../node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (../node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at setError (src/pages/Home.tsx:20:5)
+
+    console.error
+      Warning: An update to HomePage inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+          at useState (/home/andrey-lvov/7bits/planic 2/planic-cursor/front/src/pages/Home.tsx:4:34)
+
+      27 | 			setError('Ошибка загрузки');
+      28 | 		} finally {
+    > 29 | 			setLoading(false);
+         | 			^
+      30 | 		}
+      31 | 	}
+      32 |
+
+      at printWarning (../node_modules/react-dom/cjs/react-dom.development.js:86:30)
+      at error (../node_modules/react-dom/cjs/react-dom.development.js:60:7)
+      at warnIfUpdatesNotWrappedWithActDEV (../node_modules/react-dom/cjs/react-dom.development.js:27628:9)
+      at scheduleUpdateOnFiber (../node_modules/react-dom/cjs/react-dom.development.js:25547:5)
+      at dispatchSetState (../node_modules/react-dom/cjs/react-dom.development.js:16708:7)
+      at setLoading (src/pages/Home.tsx:29:4)
+
+PASS src/App.spec.tsx
+PASS src/__tests__/projects/projects-list.test.tsx
+PASS src/__tests__/import/import-flow.test.tsx
+---------------------|---------|----------|---------|---------|------------------------
+File                 | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s      
+---------------------|---------|----------|---------|---------|------------------------
+All files            |   75.89 |    67.12 |   63.55 |   75.76 |                        
+ src                 |   72.58 |    46.51 |   81.25 |   70.17 |                        
+  App.tsx            |   81.81 |    47.61 |   81.25 |      80 | 63-64,76-84,88,105-130 
+  main.tsx           |       0 |        0 |     100 |       0 | 1-10                   
+ src/pages           |   76.56 |    72.15 |   60.78 |   76.95 |                        
+  Gantt.tsx          |   86.08 |    65.51 |   83.87 |   87.75 | 47-53,155-160,209,218  
+  GlobalSettings.tsx |   15.38 |        0 |       0 |   15.38 | 4-49                   
+  Home.tsx           |   87.87 |      100 |      80 |   90.32 | 26-27,77               
+  Import.tsx         |   69.23 |       84 |      50 |   73.91 | 17,30,40-49,84-98      
+  ProjectNew.tsx     |   93.75 |      100 |   85.71 |   93.75 | 40                     
+  Resources.tsx      |   94.36 |    90.56 |   80.95 |   93.44 | 78,81-83               
+  Settings.tsx       |    6.89 |        0 |       0 |     7.4 | 4-121                  
+---------------------|---------|----------|---------|---------|------------------------
+
+Test Suites: 5 passed, 5 total
+Tests:       12 passed, 12 total
+Snapshots:   0 total
+Time:        8.782 s, estimated 12 s
+Ran all test suites.

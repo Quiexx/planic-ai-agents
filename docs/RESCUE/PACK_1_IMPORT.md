@@ -47,3 +47,20 @@
 - Этот brief обязателен для Test-First, Implement и Pack-Status.
 - Все ответы в `docs/ANSWERS.md`, относящиеся к Rescue, должны закрывать GAPS/QUESTIONS и оформляться как ADR при необходимости.
 - Нельзя переводить PACK_1_IMPORT в `tests-green` без подтверждения выполнения DoD из этого документа.
+
+## Добавленные тесты (Test-First)
+- Back E2E: `back/test/e2e/sync/sync.e2e-spec.ts` — сценарий `POST /projects/{id}/sync` → ожидается `207` + `warnings[]` по `docs/04_API_Contract.yaml`.
+- Back Unit: `back/test/unit/sync.service.spec.ts` — минимальный вызов `runSync` с DoD‑ожиданием наличия `warnings[]` (покрытие `src/sync/service.ts`).
+- Front RTL: `front/src/__tests__/projects/add-project.cta.test.tsx` — CTA «Add Project» существует и доступен; клик ведёт на `/project/new`; сабмит вызывает `POST /projects`; UI обновляется.
+
+## Причины падения сейчас
+- Back:
+  - Не удаётся разрешить зависимости `@nestjs/*`, `typeorm`, `csv-parse/sync` при сборке тестов и сборе покрытия (ошибки TS2307). Требуется корректная установка deps/tsconfig и/или тестовые стабы БД.
+  - E2E ожидает `207` на `/projects/{id}/sync`, тогда как текущий контроллер возвращает `200` и не управляет статусом 207, а также требует доступной БД (`DATABASE_URL`).
+- Front:
+  - Неверный шаблон исключения покрытия `coveragePathIgnorePatterns: ["**/__tests__/**"]` приводит к `Invalid regular expression`. Нужна корректная экранизация/путь.
+  - UI не вызывает `POST /projects` при сабмите формы `/project/new` (мок‑сообщение), из‑за чего ожидания DoD не выполняются.
+
+## Артефакты логов
+- `artifacts/back-tests-PACK_1_IMPORT-rescue-red-<YYYY-MM-DD>.log` — сохранён вывод падения бек‑тестов.
+- `artifacts/front-tests-PACK_1_IMPORT-rescue-red-<YYYY-MM-DD>.log` — сохранён вывод падения фронт‑тестов.
