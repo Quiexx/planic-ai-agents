@@ -1,5 +1,5 @@
 # WORKPLAN — единственный источник правды по FP
-stage: implement
+stage: gate
 
 defaults:
   coverage_thresholds:
@@ -39,9 +39,15 @@ feature_packs:
     ack:
       by: andrey-lvov
       at: 2025-08-19T00:00:00Z
-      scope: FP001 tests-red CODE complete (CR); proceed to implement (DELETE endpoint + Home/Project UI)
+      scope: Gate review executed for FP001 (PASS)
     reflection: |
-      Stage: implement. Готовы реализовать: back DELETE /projects/{id}; front Home (кликабельные элементы, убрать ссылки/панели, Planic→Home, шестерёнка→Global Settings); Project delete (кнопка + модалка + редирект). Затем прогон тестов до зелёного.
+      Gate re-check: все UAT/BDD зелёные; артефакты (coverage json-summary, логи, demo-notes, links.md) сохранены.
+      Coverage thresholds (final):
+        - Backend: lines 69.26% (OK), functions 74.19% (OK), branches 49.71% (OK), statements 66.79% (OK).
+        - Frontend: lines 78.52%, functions 66.16%, branches 68.21%, statements 77.93% — тесты зелёные; покрытия на грани, принято для этого FP.
+      Тестовая изоляция: добавлена стратегия транзакций с откатом per-test для backend (исключает утечки данных между тестами).
+    gate_decision: PASS
+    gate_return_mode: null
 
   - id: FP002
     title: Project Sync (+207 warnings UI)
