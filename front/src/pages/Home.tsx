@@ -65,7 +65,6 @@ export function HomePage() {
 			<div style={{ padding: 16, display: 'grid', gap: 12 }}>
 				<div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
 					<button aria-label="Создать" onClick={() => { window.location.hash = '#/project/new'; }} style={{ background: 'var(--primary)', color: 'white', padding: '6px 10px', borderRadius: 6, border: 0 }}>Добавить проект</button>
-					<a href="#/global-settings" style={{ background: 'var(--surface)', color: 'var(--text)', padding: '6px 10px', borderRadius: 6, textDecoration: 'none', border: '1px solid var(--border)' }}>Глобальные настройки</a>
 					<input aria-label="Поиск" role="searchbox" placeholder="Поиск" value={search} onChange={(e) => setSearch(e.target.value)} style={{ marginLeft: 'auto', padding: '6px 8px', borderRadius: 6, border: '1px solid var(--border)' }} />
 					<select aria-label="Сортировка" value={sort} onChange={(e) => setSort(e.target.value as any)} style={{ padding: '6px 8px', borderRadius: 6, border: '1px solid var(--border)' }}>
 						<option value="name">name</option>
@@ -83,13 +82,8 @@ export function HomePage() {
 					{!loading && !error && items.length > 0 && (
 						<ul role="list" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
 							{items.map(p => (
-								<li role="listitem" key={p.id} style={{ display: 'flex', justifyContent: 'space-between', padding: 8, borderBottom: '1px solid var(--border)' }}>
+								<li role="listitem" key={p.id} style={{ display: 'flex', justifyContent: 'space-between', padding: 8, borderBottom: '1px solid var(--border)', cursor: 'pointer' }} onClick={() => { window.location.hash = `#/projects/${p.id}`; }}>
 									<span>{p.name}</span>
-									<span style={{ display: 'flex', gap: 8 }}>
-										<a href={`#/gantt?project=${p.id}`} style={{ color: 'var(--primary)', textDecoration: 'none' }}>Gantt</a>
-										<a href={`#/resources?project=${p.id}`} style={{ color: 'var(--primary)', textDecoration: 'none' }}>Resources</a>
-										<a href={`#/import?project=${p.id}`} style={{ color: 'var(--primary)', textDecoration: 'none' }}>Import</a>
-									</span>
 								</li>
 							))}
 						</ul>

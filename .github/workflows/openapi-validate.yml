@@ -3,11 +3,11 @@ name: OpenAPI Validate
 on:
   push:
     paths:
-      - 'docs/04_API_Contract.yaml'
+      - 'docs/API.yaml'
       - '.github/workflows/openapi-validate.yml'
   pull_request:
     paths:
-      - 'docs/04_API_Contract.yaml'
+      - 'docs/API.yaml'
 
 jobs:
   validate:
@@ -21,7 +21,7 @@ jobs:
           node-version: '20'
       - name: Lint OpenAPI
         run: |
-          npx @redocly/cli@latest lint docs/04_API_Contract.yaml --format=json > openapi-lint.json || true
+          npx @redocly/cli@latest lint docs/API.yaml --format=json > openapi-lint.json || true
           # Exit non-zero if there are errors
           jq '.problems | map(select(.severity=="error")) | length' openapi-lint.json | awk '{ exit ($1>0)?1:0 }'
       - name: Upload lint artifact

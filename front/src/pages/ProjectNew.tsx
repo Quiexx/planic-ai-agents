@@ -46,8 +46,10 @@ export function ProjectNewPage() {
 				setError('Ошибка создания проекта');
 				return;
 			}
+			const body = await res.json();
+			const id = String(body?.id || '');
 			setStatus('Проект создан');
-			window.location.hash = '#/'
+			window.location.hash = id ? `#/projects/${id}` : '#/'
 		} catch (err) {
 			setError('Ошибка сети');
 		} finally {

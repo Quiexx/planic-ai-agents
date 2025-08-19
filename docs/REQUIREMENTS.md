@@ -8,13 +8,13 @@
 - Out of scope (MVP): OAuth2/i18n/биллинг/интеграции, кроме Taiga.
 
 ## 2. Functional Requirements (FR)
-- FR-001 Projects CRUD (минимум): создать проект, получить список/детали, обновить настройки проекта. Поля: `name`, `workingDays[7]`, `hoursPerWeek`, `estimationCoefficient`, `epicsCsvUrl`, `userstoriesCsvUrl`, `tasksCsvUrl`. Источник: API.yaml, ADR‑007.
+- FR-001 Projects CRUD (минимум): создать проект, получить список/детали, обновить настройки проекта, удалить проект. Поля: `name`, `workingDays[7]`, `hoursPerWeek`, `estimationCoefficient`, `epicsCsvUrl`, `userstoriesCsvUrl`, `tasksCsvUrl`. Источник: API.yaml, ADR‑007.
 - FR-002 Project Sync: по кнопке и по расписанию ≤ 1/час на проект импортировать CSV (по сохранённым URL по умолчанию, с опциональным оверрайдом), подтянуть REST‑историю статусов (Taiga), выполнить идемпотентный upsert по `taiga_id`, пометить отсутствующие как soft‑deleted, вернуть `warnings[]`, при ошибках сети/БД — 5xx. Источник: ADR‑001, ADR‑004.
 - FR-003 Recalc: пересчитать план и агрегаты проекта. Источник: ADR‑003.
 - FR-004 Gantt API: выдавать работы в диапазоне дат `from/to` с полями: `type, ref, subject, assigneeLogin, assigneeName, status, estimatedHoursMin/Max, start, finish, bufferFinish`. Источник: API.yaml, ADR‑003.
 - FR-005 Resources API: агрегированная загрузка per‑user per‑day в диапазоне дат `from/to`. Источник: API.yaml, ADR‑003.
 - FR-006 Absences: создание отсутствий диапазоном дат (разворачивание по дням), чтение и удаление (диапазон/день). Используются в расчёте доступности. Источник: ADR‑008, API.yaml.
-- FR-007 Status mapping per project: хранить маппинг source‑status → canonical(`start`|`finish`) для расчёта фактических дат. Источник: ADR‑001, DDL.
+- FR-007 Status mapping per project: хранить маппинг source‑статус → canonical(`start`|`finish`) для расчёта фактических дат. Источник: ADR‑001, DDL.
 - FR-008 CSV parsing & synonyms: устойчивый CSV‑парсинг (BOM, `,`/`;`, пустые строки, relax rules), синонимы заголовков, большие числа/идентификаторы без потери точности. Источник: ADR‑002.
 - FR-009 Unified Errors & Partial Success: единая схема `Error { code, message, details? }`; `207` при частичном успехе на `/sync` и `warnings[]`. Источник: ADR‑004, ADR‑010.
 

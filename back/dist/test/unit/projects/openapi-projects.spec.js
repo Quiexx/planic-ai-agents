@@ -6,7 +6,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const fs_1 = __importDefault(require("fs"));
 const path_1 = __importDefault(require("path"));
 describe('PACK_1_IMPORT — OpenAPI contract for Projects CRUD and Sync', () => {
-    const openapiPath = path_1.default.resolve(__dirname, '../../../../docs/04_API_Contract.yaml');
+    const openapiPath = path_1.default.resolve(__dirname, '../../../../docs/API.yaml');
     const text = fs_1.default.readFileSync(openapiPath, 'utf8');
     it('GET /projects has pagination/search/sort params and items/page/size/total in response', () => {
         const sectionStart = text.indexOf('/projects:');

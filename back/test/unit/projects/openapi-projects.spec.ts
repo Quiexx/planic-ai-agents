@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 
 describe('PACK_1_IMPORT — OpenAPI contract for Projects CRUD and Sync', () => {
-	const openapiPath = path.resolve(__dirname, '../../../../docs/04_API_Contract.yaml');
+	const openapiPath = path.resolve(__dirname, '../../../../docs/API.yaml');
 	const text = fs.readFileSync(openapiPath, 'utf8');
 
 	it('GET /projects has pagination/search/sort params and items/page/size/total in response', () => {

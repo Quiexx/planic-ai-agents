@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import App from '../../App';
 
 describe('PACK_1_IMPORT — Add Project CTA (UI → API)', () => {
-	it('submit on /project/new triggers POST /projects with form payload, redirects to Home, and list updates', async () => {
+	it('submit on /project/new triggers POST /projects with form payload, redirects to Project page', async () => {
 		window.location.hash = '#/project/new';
 		const user = userEvent.setup();
 		const originalFetch = (global as any).fetch;
@@ -12,9 +12,6 @@ describe('PACK_1_IMPORT — Add Project CTA (UI → API)', () => {
 			const u = String(url);
 			if (u.includes('/projects') && options?.method === 'POST') {
 				return { ok: true, status: 201, json: async () => ({ id: 'pX', name: 'Demo' }) } as any;
-			}
-			if (u.startsWith('/projects?')) {
-				return { ok: true, status: 200, json: async () => ({ items: [{ id: 'pX', name: 'Demo' }], page: 1, size: 20, total: 1 }) } as any;
 			}
 			return { ok: true, status: 200, json: async () => ({}) } as any;
 		});
@@ -28,12 +25,8 @@ describe('PACK_1_IMPORT — Add Project CTA (UI → API)', () => {
 		await user.type(screen.getByLabelText('CSV URL — Tasks'), 'https://example.com/tasks.csv');
 		await user.click(screen.getByText('Создать'));
 
-		// Expect redirect to Home per ANSWERS
-		await waitFor(() => expect(window.location.hash).toBe('#/'));
-
-		// Expect Home shows the created project
-		expect(await screen.findByText('Проекты')).toBeTruthy();
-		expect(await screen.findByText('Demo')).toBeTruthy();
+		// Expect redirect to Project page with created id
+		await waitFor(() => expect(window.location.hash).toBe('#/projects/pX'));
 
 		(global as any).fetch = originalFetch;
 	});

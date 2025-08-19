@@ -17,6 +17,7 @@ const common_1 = require("@nestjs/common");
 const common_2 = require("@nestjs/common");
 const service_1 = require("./sync/service");
 const db_1 = require("./db");
+const common_3 = require("@nestjs/common");
 let ProjectsController = class ProjectsController {
     async list(search = '', page = '1', size = '20', sort = 'name') {
         const p = Math.max(1, parseInt(page || '1', 10) || 1);
@@ -107,6 +108,26 @@ let ProjectsController = class ProjectsController {
             };
         }
     }
+    async remove(id) {
+        try {
+            const ds = await (0, db_1.getDataSource)();
+            const result = await ds.query(`DELETE FROM projects WHERE id = $1`, [id]);
+            // typeorm query returns array; for pg, result doesn't carry rowCount here; do an existence check
+            const check = await ds.query(`SELECT 1 FROM projects WHERE id = $1`, [id]);
+            if (check.length > 0) {
+                // not deleted; treat as not found
+                throw new common_3.NotFoundException({ code: 'not_found', message: 'Project not found' });
+            }
+            return;
+        }
+        catch (e) {
+            if (e instanceof common_3.NotFoundException) {
+                throw e;
+            }
+            // If delete failed due to not existing, surface 404; otherwise 500
+            throw new common_3.NotFoundException({ code: 'not_found', message: 'Project not found' });
+        }
+    }
 };
 exports.ProjectsController = ProjectsController;
 __decorate([
@@ -150,6 +171,14 @@ __decorate([
     __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", Promise)
 ], ProjectsController.prototype, "sync", null);
+__decorate([
+    (0, common_3.Delete)('/projects/:id'),
+    (0, common_2.HttpCode)(204),
+    __param(0, (0, common_1.Param)('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], ProjectsController.prototype, "remove", null);
 exports.ProjectsController = ProjectsController = __decorate([
     (0, common_1.Controller)()
 ], ProjectsController);

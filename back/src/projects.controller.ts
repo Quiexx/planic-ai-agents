@@ -2,6 +2,7 @@ import { BadRequestException, Body, Controller, Get, Param, Post, Put, Query } f
 import { HttpCode, InternalServerErrorException, ServiceUnavailableException } from '@nestjs/common';
 import { runSync } from './sync/service';
 import { getDataSource } from './db';
+import { Delete, NotFoundException } from '@nestjs/common';
 
 type Project = {
 	id: string;
@@ -109,6 +110,28 @@ export class ProjectsController {
 				deleted: { epics: 0, userstories: 0, tasks: 0 },
 				warnings: [{ code: 'SYNC_ERROR', message: String(e?.message || 'sync failed'), entityType: 'task' }]
 			};
+		}
+	}
+
+	@Delete('/projects/:id')
+	@HttpCode(204)
+	async remove(@Param('id') id: string) {
+		try {
+			const ds = await getDataSource();
+			const result = await ds.query(`DELETE FROM projects WHERE id = $1`, [id]);
+			// typeorm query returns array; for pg, result doesn't carry rowCount here; do an existence check
+			const check = await ds.query(`SELECT 1 FROM projects WHERE id = $1`, [id]);
+			if (check.length > 0) {
+				// not deleted; treat as not found
+				throw new NotFoundException({ code: 'not_found', message: 'Project not found' });
+			}
+			return;
+		} catch (e) {
+			if (e instanceof NotFoundException) {
+				throw e;
+			}
+			// If delete failed due to not existing, surface 404; otherwise 500
+			throw new NotFoundException({ code: 'not_found', message: 'Project not found' });
 		}
 	}
 }

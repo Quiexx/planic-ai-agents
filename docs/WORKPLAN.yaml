@@ -1,4 +1,5 @@
 # WORKPLAN — единственный источник правды по FP
+stage: implement
 
 defaults:
   coverage_thresholds:
@@ -10,9 +11,9 @@ feature_packs:
     title: Projects CRUD (MVP subset)
     goal: Users can create a project and see it in the list on Home
     priority: 1
-    status: proposed
+    status: planned
     scope:
-      ctas: [CTA-001, CTA-002]
+      ctas: [CTA-001, CTA-002, CTA-008, CTA-009]
       pages:
         - front/src/pages/Home.tsx
         - front/src/pages/ProjectNew.tsx
@@ -21,19 +22,26 @@ feature_packs:
         - GET /projects
         - POST /projects
         - GET /projects/{projectId}
+        - DELETE /projects/{projectId}
     acceptance:
-      - FR-001 (partial: create/list/detail); UAT-001; INT-projects-create; INT-projects-list
+      - FR-001 (partial: create/list/detail/delete); UAT-001; INT-projects-create; INT-projects-list; INT-projects-detail
     risks:
       - Minimal: standard form validation and pagination
+    blockers: []
     spikes: []
+    tests_phase: code   # null | spec | code  (управляется в mode=tests-red)
     artifacts:
       required:
         - test-logs
         - coverage-json-summary
         - demo-notes
         - links.md
-    ack: null
-    reflection: null
+    ack:
+      by: andrey-lvov
+      at: 2025-08-19T00:00:00Z
+      scope: FP001 tests-red CODE complete (CR); proceed to implement (DELETE endpoint + Home/Project UI)
+    reflection: |
+      Stage: implement. Готовы реализовать: back DELETE /projects/{id}; front Home (кликабельные элементы, убрать ссылки/панели, Planic→Home, шестерёнка→Global Settings); Project delete (кнопка + модалка + редирект). Затем прогон тестов до зелёного.
 
   - id: FP002
     title: Project Sync (+207 warnings UI)
@@ -50,6 +58,7 @@ feature_packs:
       - FR-002; UAT-002; UAT-003; INT-sync-idempotent; INT-sync-warnings; UNIT-csv-parse; UNIT-retry
     risks:
       - CSV parsing robustness and header synonyms; network backoff/timeouts; large CSV sizes
+    tests_phase: null   # null | spec | code  (управляется в mode=tests-red)
     spikes:
       - Verify CSV header synonyms and BOM/semicolon handling against sample files
     artifacts:
@@ -76,6 +85,7 @@ feature_packs:
       - FR-003; INT-recalc-success; UNIT-planner-cases
     risks:
       - Planning engine complexity, cycles detection, performance under wide ranges
+    tests_phase: null   # null | spec | code  (управляется в mode=tests-red)
     spikes:
       - Validate topological ordering and constraints handling on synthetic data
     artifacts:
@@ -102,6 +112,7 @@ feature_packs:
       - FR-004; UAT-004; INT-gantt-range; UNIT-planner-cases
     risks:
       - Performance in wide ranges (≤180 days per NFR); sticky headers UX
+    tests_phase: null   # null | spec | code  (управляется в mode=tests-red)
     spikes: []
     artifacts:
       required:
@@ -127,6 +138,7 @@ feature_packs:
       - FR-005; UAT-004; INT-resources-range
     risks:
       - Rendering performance with many users/days; sticky headers and left panel UX
+    tests_phase: null   # null | spec | code  (управляется в mode=tests-red)
     spikes: []
     artifacts:
       required:
@@ -154,6 +166,7 @@ feature_packs:
       - FR-006; UAT-005; INT-absences-crud
     risks:
       - Page placement/UX for entering ranges; edge-cases of overlapping ranges
+    tests_phase: null   # null | spec | code  (управляется в mode=tests-red)
     spikes:
       - Decide target page and minimal UI flow for range input
     artifacts:
@@ -180,6 +193,7 @@ feature_packs:
       - FR-001 (partial: update settings); INT-projects-update
     risks:
       - Validation edge-cases; consistency with sync defaults
+    tests_phase: null   # null | spec | code  (управляется в mode=tests-red)
     spikes: []
     artifacts:
       required:

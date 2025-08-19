@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import App from '../../App';
 
 describe('PACK_1_IMPORT — Add Project persistence flow (UI reflects backend)', () => {
-	it('after successful POST, navigates to Home and shows the new project from GET /projects', async () => {
+	it('after successful POST, navigates to Project page and shows details from GET /projects/{id}', async () => {
 		window.location.hash = '#/project/new';
 		const user = userEvent.setup();
 		const originalFetch = (global as any).fetch;
@@ -13,8 +13,8 @@ describe('PACK_1_IMPORT — Add Project persistence flow (UI reflects backend)',
 			if (u.includes('/projects') && options?.method === 'POST') {
 				return { ok: true, status: 201, json: async () => ({ id: 'pE2E', name: 'Proj From UI' }) } as any;
 			}
-			if (u.startsWith('/projects?')) {
-				return { ok: true, status: 200, json: async () => ({ items: [{ id: 'pE2E', name: 'Proj From UI' }], page: 1, size: 20, total: 1 }) } as any;
+			if (u.endsWith('/projects/pE2E')) {
+				return { ok: true, status: 200, json: async () => ({ id: 'pE2E', name: 'Proj From UI', createdAt: '2025-08-18T12:00:00Z' }) } as any;
 			}
 			return { ok: true, status: 200, json: async () => ({}) } as any;
 		});
@@ -28,9 +28,9 @@ describe('PACK_1_IMPORT — Add Project persistence flow (UI reflects backend)',
 		await user.type(screen.getByLabelText('CSV URL — Tasks'), 'https://example.com/tasks.csv');
 		await user.click(screen.getByText('Создать'));
 
-		await waitFor(() => expect(window.location.hash).toBe('#/'));
-		expect(await screen.findByText('Проекты')).toBeTruthy();
-		expect(await screen.findByText('Proj From UI')).toBeTruthy();
+		await waitFor(() => expect(window.location.hash).toBe('#/projects/pE2E'));
+		expect(await screen.findByText(/Proj From UI/)).toBeTruthy();
+		expect(await screen.findByText(/2025/)).toBeTruthy();
 
 		(global as any).fetch = originalFetch;
 	});

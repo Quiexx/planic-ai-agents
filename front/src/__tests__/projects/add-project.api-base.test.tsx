@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../../App';
 
-// Based on docs/04_API_Contract.yaml (servers: http://localhost:3000)
+// Based on docs/API.yaml (servers: http://localhost:3000)
 
 describe('PACK_1_IMPORT — Add Project API base', () => {
 	it('uses backend API base (http://localhost:3000) for POST /projects, not app origin', async () => {

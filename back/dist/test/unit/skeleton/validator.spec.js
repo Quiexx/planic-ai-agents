@@ -7,7 +7,7 @@ const fs_1 = __importDefault(require("fs"));
 const path_1 = __importDefault(require("path"));
 describe('PACK_0_SKELETON — API Error schema presence validator', () => {
     it('ensures /projects/{projectId}/recalc includes 500 Error response in OpenAPI', () => {
-        const openapiPath = path_1.default.resolve(__dirname, '../../../../docs/04_API_Contract.yaml');
+        const openapiPath = path_1.default.resolve(__dirname, '../../../../docs/API.yaml');
         const text = fs_1.default.readFileSync(openapiPath, 'utf8');
         // naive section scan
         const sectionStart = text.indexOf('/projects/{projectId}/recalc:');
