@@ -98,7 +98,11 @@ let ProjectsController = class ProjectsController {
                 userstoriesCsvUrl: body?.userstoriesCsvUrl,
                 tasksCsvUrl: body?.tasksCsvUrl
             });
-            return result;
+            return result || {
+                imported: { epics: 0, userstories: 0, tasks: 0 },
+                deleted: { epics: 0, userstories: 0, tasks: 0 },
+                warnings: []
+            };
         }
         catch (e) {
             return {

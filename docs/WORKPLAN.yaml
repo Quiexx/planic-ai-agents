@@ -1,5 +1,5 @@
 # WORKPLAN — единственный источник правды по FP
-stage: gate
+stage: design-first
 
 defaults:
   coverage_thresholds:
@@ -53,7 +53,7 @@ feature_packs:
     title: Project Sync (+207 warnings UI)
     goal: Import CSV and Taiga history with idempotent upsert; show warnings; allow toggling recalc flag in UI
     priority: 2
-    status: proposed
+    status: design-first
     scope:
       ctas: [CTA-003]
       pages:
@@ -64,7 +64,8 @@ feature_packs:
       - FR-002; UAT-002; UAT-003; INT-sync-idempotent; INT-sync-warnings; UNIT-csv-parse; UNIT-retry
     risks:
       - CSV parsing robustness and header synonyms; network backoff/timeouts; large CSV sizes
-    tests_phase: null   # null | spec | code  (управляется в mode=tests-red)
+    blockers: []
+    tests_phase: code   # null | spec | code  (управляется в mode=tests-red)
     spikes:
       - Verify CSV header synonyms and BOM/semicolon handling against sample files
     artifacts:
@@ -73,8 +74,15 @@ feature_packs:
         - coverage-json-summary
         - demo-notes
         - links.md
-    ack: null
-    reflection: null
+    ack:
+      by: andrey-lvov
+      at: 2025-08-19T00:00:00Z
+      scope: FP002:tests-red:code (ACK received)
+    reflection: |
+      FP002 tests-red CODE: tests written and executed; red by design for unmet UI/BE cases. Logs saved:
+        - artifacts/FP002/2025-08-19/logs/FP002-back-tests.log
+        - artifacts/FP002/2025-08-19/logs/FP002-front-tests.log
+      Ready for implement per UX_MAP/RTM.
 
   - id: FP006
     title: Project Recalc (engine and endpoint)

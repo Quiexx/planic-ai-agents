@@ -134,3 +134,82 @@ rtm:
   - front/src/__tests__/home/home-list.click-navigates.test.tsx — to be added (UAT-006: click on list item navigates)
   - front/src/__tests__/home/home-header.nav-visibility.test.tsx — to be added (UAT-006: header/nav visibility + Planic/gear links)
   - front/src/__tests__/projects/project-delete.confirm-flow.test.tsx — to be added (UAT-007: modal confirm → DELETE → redirect)
+
+---
+
+## 7. FP002 — Project Sync (tests-red SPEC)
+
+### 7.1 UAT / BDD (plain language)
+- UAT-002: Sync (успех)
+  - Preconditions: существует проект с валидными CSV URL‑ами; открыт `/projects/{projectId}/import`
+  - Steps: убедиться, что `epicsCsvUrl/userstoriesCsvUrl/tasksCsvUrl` предзаполнены; убедиться, что `recalc` включён; нажать «Sync CSV»
+  - Expected (UI): отображается спиннер, кнопка дизейбл; после завершения — «Импорт выполнен», без таблицы предупреждений
+  - Expected (API): `POST /projects/{projectId}/sync` → 200 с `warnings=[]`
+
+- UAT-003: Sync (частичный успех с предупреждениями)
+  - Preconditions: проект с «грязными» строками в CSV
+  - Steps: нажать «Sync CSV»
+  - Expected (UI): показать таблицу предупреждений со столбцами `code/ref/csvRow` (без кнопки «Копировать»)
+  - Expected (API): `POST /projects/{projectId}/sync` → 207 + `warnings[]`
+
+- UAT-008: Fetch History (статусы)
+  - Preconditions: настроены креды Taiga в БД; открыт `/projects/{projectId}/import`
+  - Steps: нажать «Fetch History»
+  - Expected (UI): отображается спиннер, кнопка дизейбл; по завершении — без ошибок
+  - Expected (API): `POST /projects/{projectId}/sync` (history phase) → 200/207; сервис делает `POST /auth` → `GET /history/<entity>/<id>` c Bearer; статусы обновлены, даты выведены из `statuses_map`
+
+- UAT-009: CSV override префиллы
+  - Preconditions: открыт `/projects/{projectId}/import`
+  - Steps: увидеть, что три поля URL предзаполнены значениями из БД; при изменении и сабмите запрос уходит с оверрайдом
+  - Expected: UI отдаёт введённые URL; при пустых значениях используются сохранённые
+
+- UAT-010: Long-running UX
+  - Steps: инициировать «Sync CSV» на большом файле
+  - Expected: виден спиннер, кнопка дизейбл на время операции; без авто‑retry
+
+### 7.2 System / Integration / Unit
+- Back:
+  - INT-sync-idempotent: повторный импорт тех же CSV не создаёт дублей; soft‑delete отсутствующих
+  - INT-sync-warnings: при «грязных» CSV возвращаются предупреждения формата ADR‑004
+  - INT-taiga-auth: сервис берёт креды из БД, получает токен и вызывает History API
+  - INT-history-status-map: статусы из History маппятся через `statuses_map` → корректные `start_date/finish_date`
+  - UNIT-csv-parse: BOM, `,`/`;`, пустые строки, синонимы заголовков
+  - UNIT-retry: backoff 500/1000/2000 ms на 429/5xx, timeout 15с (auth/history)
+  - UNIT-status-map: правила старта/финиша, первый встречный принцип
+- Front:
+  - import-flow: happy‑path 200
+  - import-warnings-207: таблица предупреждений, без кнопки «Копировать»
+  - import-spinner: спиннер и дизейбл кнопок во время запроса
+  - import-override-prefill: поля URL предзаполнены и передаются при сабмите
+  - import-recalc-toggle-default: `recalc` включён по умолчанию
+  - import-route: маршрут `/projects/{projectId}/import`
+
+### 7.3 RTM (adds for FR-002)
+```yaml
+rtm:
+  - req: FR-002
+    tests:
+      uat: [UAT-002, UAT-003, UAT-008, UAT-009, UAT-010]
+      system: [INT-sync-idempotent, INT-sync-warnings, INT-taiga-auth, INT-history-status-map]
+      unit: [UNIT-csv-parse, UNIT-retry, UNIT-status-map]
+    code_targets:
+      front: ["front/src/pages/Import.tsx"]
+      back:  ["back/src/sync/service.ts"]
+```
+
+### 7.4 Planned Test Files (to create/update)
+- Back (integration/unit):
+  - back/test/integration/sync/idempotent.spec.ts — to be added (INT-sync-idempotent)
+  - back/test/integration/sync/warnings.spec.ts — to be added (INT-sync-warnings)
+  - back/test/integration/sync/taiga-auth.spec.ts — to be added (INT-taiga-auth)
+  - back/test/integration/sync/history-status-map.spec.ts — to be added (INT-history-status-map)
+  - back/test/unit/sync/csv-parse.spec.ts — to be added (UNIT-csv-parse)
+  - back/test/unit/sync/retry-backoff.spec.ts — to be added (UNIT-retry)
+  - back/test/unit/sync/status-map.spec.ts — to be added (UNIT-status-map)
+- Front (unit/integration):
+  - front/src/__tests__/import/import-flow.test.tsx (exists)
+  - front/src/__tests__/import/import-warnings-207.test.tsx (exists)
+  - front/src/__tests__/import/import-spinner.test.tsx — to be added
+  - front/src/__tests__/import/import-override-prefill.test.tsx — to be added
+  - front/src/__tests__/import/import-recalc-toggle-default.test.tsx — to be added
+  - front/src/__tests__/import/import-route.test.tsx — to be added

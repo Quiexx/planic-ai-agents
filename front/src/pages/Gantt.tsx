@@ -1,18 +1,17 @@
 import React, { useMemo, useRef, useState } from 'react';
 
-type Status = 'planned' | 'in_progress' | 'done';
 
 type WorkItem = {
 	id: string;
 	title: string;
 	ref: number;
 	level: 0 | 1 | 2; // epic/story/task
-	status: Status;
-	startDay: number;
-	minDays: number;
-	maxDays: number;
-	bufferDays: number;
-	assignee: string;
+	status: string;
+	startDay?: number;
+	minDays?: number;
+	maxDays?: number;
+	bufferDays?: number;
+	assignee?: string;
 	dependsOn?: string[];
 };
 
@@ -20,25 +19,20 @@ const HOLIDAYS_DAYS = new Set<number>([5, 23, 60]);
 const ABSENCES_BY_USER: Record<string, number[]> = { Alice: [10, 11], Bob: [20], Carol: [33] };
 
 const DATA: WorkItem[] = [
-	{ id: 'E-1', title: 'Epic: Authentication', ref: 101, level: 0, status: 'done', startDay: 1, minDays: 3, maxDays: 5, bufferDays: 1, assignee: 'Alice' },
-	{ id: 'S-0', title: 'Story: Auth foundation', ref: 200, level: 1, status: 'done', startDay: 2, minDays: 2, maxDays: 3, bufferDays: 1, assignee: 'Alice', dependsOn: ['E-1'] },
-	{ id: 'E-2', title: 'Epic: Reporting', ref: 102, level: 0, status: 'in_progress', startDay: 6, minDays: 5, maxDays: 8, bufferDays: 3, assignee: 'Alice' },
-	{ id: 'S-1', title: 'Story: Login UX', ref: 201, level: 1, status: 'in_progress', startDay: 7, minDays: 3, maxDays: 5, bufferDays: 2, assignee: 'Alice', dependsOn: ['E-2'] },
-	{ id: 'T-1', title: 'Task: UI screens', ref: 301, level: 2, status: 'in_progress', startDay: 8, minDays: 2, maxDays: 3, bufferDays: 1, assignee: 'Alice', dependsOn: ['S-1'] },
-	{ id: 'T-2', title: 'Task: Form validation', ref: 302, level: 2, status: 'planned', startDay: 10, minDays: 2, maxDays: 3, bufferDays: 1, assignee: 'Bob', dependsOn: ['S-1'] },
-	{ id: 'S-2', title: 'Story: OAuth2', ref: 202, level: 1, status: 'planned', startDay: 13, minDays: 3, maxDays: 5, bufferDays: 2, assignee: 'Bob', dependsOn: ['E-2'] },
-	{ id: 'T-3', title: 'Task: OAuth flow', ref: 303, level: 2, status: 'planned', startDay: 14, minDays: 2, maxDays: 3, bufferDays: 2, assignee: 'Bob', dependsOn: ['S-2'] },
-	{ id: 'S-3', title: 'Story: Charts', ref: 203, level: 1, status: 'planned', startDay: 16, minDays: 3, maxDays: 4, bufferDays: 2, assignee: 'Carol', dependsOn: ['E-2'] },
-	{ id: 'T-4', title: 'Task: Bar chart', ref: 304, level: 2, status: 'planned', startDay: 17, minDays: 2, maxDays: 3, bufferDays: 1, assignee: 'Carol', dependsOn: ['S-3'] },
-];
+	{ id: 'E-1', title: 'Epic: Релиз 1', ref: 1, level: 0, status: 'Developing', startDay: 2,  minDays: 7, maxDays: 11, bufferDays: 4 },
+	{ id: 'S-1', title: 'Story: История 18', ref: 18, level: 1, status: 'Done', startDay: 3, minDays: 7, maxDays: 11, bufferDays: 4,},
+	{ id: 'T-1', title: 'Task: Разраб', ref: 19, level: 2, status: 'Done', startDay: 3, minDays: 7, maxDays: 11, bufferDays: 4, assignee: 'Andrey Ustyantsev' },
+	{ id: 'T-2', title: 'Task: Тест', ref: 20, level: 2, status: 'Done', startDay: 9, minDays: 1, maxDays: 2, bufferDays: 1, assignee: 'Aidar Kozuyev'},
+  ];
+  
 
-function statusColor(s: Status) {
+function statusColor(s: string) {
 	switch (s) {
-		case 'planned':
+		case 'To Do':
 			return '#64748b';
-		case 'in_progress':
+		case 'Developing':
 			return 'var(--primary)';
-		case 'done':
+		case 'Done':
 			return 'var(--success)';
 	}
 }
@@ -55,8 +49,8 @@ function emitInfo(item: WorkItem | null, base: Date) {
 		lines: [
 			`Статус: ${item.status}`,
 			`Исполнитель: ${item.assignee}`,
-			`Оценки: min ${item.minDays} дн · max ${item.maxDays} дн · буфер ${item.bufferDays} дн`,
-			`Даты: старт ${formatDate(base, item.startDay)}, финиш ${formatDate(base, item.startDay + item.minDays)}, буфер-финиш ${formatDate(base, item.startDay + item.minDays + item.bufferDays)}`,
+			`Оценки: min ${(item.minDays ?? 0)} дн · max ${(item.maxDays ?? 0)} дн · буфер ${(item.bufferDays ?? 0)} дн`,
+			`Даты: старт ${formatDate(base, (item.startDay ?? 0))}, финиш ${formatDate(base, (item.startDay ?? 0) + (item.minDays ?? 0))}, буфер-финиш ${formatDate(base, (item.startDay ?? 0) + (item.minDays ?? 0) + (item.bufferDays ?? 0))}`,
 		]
 	} : null }));
 }
@@ -145,10 +139,13 @@ export function GanttPage({ projectName }: { projectName?: string }) {
 				<div key={d} style={{ position: 'absolute', left: d * dayWidth, top: 0, bottom: 0, width: 1, background: 'var(--border)' }} />
 			))}
 			{visibleTasks.map((t, idx) => {
-				let left = t.startDay * dayWidth;
-				let minWidth = t.minDays * dayWidth;
-				let bufferWidth = t.bufferDays * dayWidth;
-				const absences = new Set(ABSENCES_BY_USER[t.assignee] || []);
+				const startDay = (t.startDay ?? 0);
+				const minDays = (t.minDays ?? 0);
+				const bufferDays = (t.bufferDays ?? 0);
+				let left = startDay * dayWidth;
+				let minWidth = minDays * dayWidth;
+				let bufferWidth = bufferDays * dayWidth;
+				const absences = new Set(ABSENCES_BY_USER[t.assignee || ''] || []);
 				const selected = selectedId === t.id;
 				// Clamp if bar starts before visible area
 				if (left < 0) {
@@ -164,10 +161,10 @@ export function GanttPage({ projectName }: { projectName?: string }) {
 						<div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: minWidth, background: statusColor(t.status), borderTopLeftRadius: 4, borderBottomLeftRadius: 4 }} />
 						<div style={{ position: 'absolute', left: minWidth, top: 0, bottom: 0, width: bufferWidth, background: 'rgba(245,158,11,0.42)', borderTopRightRadius: 4, borderBottomRightRadius: 4, borderLeft: bufferWidth > 0 ? '1px solid rgba(245,158,11,0.9)' : 'none' }} />
 						{/* Absences as red ticks on the task */}
-						{Array.from({ length: t.minDays + t.bufferDays }).map((_, off) => {
-							const day = t.startDay + off;
+						{Array.from({ length: (minDays + bufferDays) }).map((_, off) => {
+							const day = startDay + off;
 							if (!absences.has(day)) return null;
-							const tickLeft = (day - t.startDay) * dayWidth + (left === 0 && t.startDay < 0 ? (t.startDay * -dayWidth) : 0);
+							const tickLeft = (day - startDay) * dayWidth + (left === 0 && startDay < 0 ? (startDay * -dayWidth) : 0);
 							return <div key={off} title="Отсутствие" style={{ position: 'absolute', left: tickLeft, top: -4, width: 2, height: 24, background: 'var(--danger)' }} />;
 						})}
 					</div>
@@ -182,9 +179,10 @@ export function GanttPage({ projectName }: { projectName?: string }) {
 				{visibleTasks.flatMap((t, idx) => (t.dependsOn || []).map(depId => {
 					const depIdx = visibleTasks.findIndex(x => x.id === depId);
 					if (depIdx < 0) return null;
-					const fromX = (visibleTasks[depIdx].startDay + visibleTasks[depIdx].minDays + visibleTasks[depIdx].bufferDays) * dayWidth;
+					const dep = visibleTasks[depIdx];
+					const fromX = (((dep.startDay ?? 0) + (dep.minDays ?? 0) + (dep.bufferDays ?? 0)) * dayWidth);
 					const fromY = depIdx * rowHeight + 14;
-					const toX = t.startDay * dayWidth;
+					const toX = (t.startDay ?? 0) * dayWidth;
 					const toY = idx * rowHeight + 14;
 					const pad = 8;
 					const low = Math.min(depIdx, idx);

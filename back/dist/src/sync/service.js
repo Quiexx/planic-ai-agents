@@ -39,6 +39,9 @@ function normalizeHeaders(headers) {
     });
 }
 function parseCsv(text) {
+    // strip BOM if present
+    if (text.charCodeAt(0) === 0xfeff)
+        text = text.slice(1);
     const delimiter = detectDelimiter(text);
     const rows = (0, sync_1.parse)(text, { delimiter, skip_empty_lines: true });
     if (!Array.isArray(rows) || rows.length === 0)
@@ -99,24 +102,30 @@ async function ensureProjectExists(ds, projectId, options) {
 		 VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
 		 ON CONFLICT (id) DO NOTHING`, [projectId, `Project ${projectId}`, hoursPerWeek, workingDays, estimationCoefficient, epicsCsvUrl, userstoriesCsvUrl, tasksCsvUrl]);
 }
+function isEmpty(val) {
+    if (val == null)
+        return true;
+    const s = String(val).trim();
+    return s.length === 0;
+}
 function validateEpic(row) {
     const warnings = [];
-    if (!row.id || !row.ref) {
+    if (isEmpty(row.id) || isEmpty(row.ref)) {
         warnings.push({ code: 'MISSING_KEYS', message: 'Epic missing id/ref', entityType: 'epic', csvRow: row.__csv_row });
     }
     return warnings;
 }
 function validateStory(row) {
     const warnings = [];
-    if (!row.id || !row.ref)
+    if (isEmpty(row.id) || isEmpty(row.ref))
         warnings.push({ code: 'MISSING_KEYS', message: 'Story missing id/ref', entityType: 'story', csvRow: row.__csv_row });
     return warnings;
 }
 function validateTask(row) {
     const warnings = [];
-    if (!row.id || !row.ref)
+    if (isEmpty(row.id) || isEmpty(row.ref))
         warnings.push({ code: 'MISSING_KEYS', message: 'Task missing id/ref', entityType: 'task', csvRow: row.__csv_row });
-    if (!row.assigned_to_full_name && !row.assigned_to)
+    if (isEmpty(row.assigned_to_full_name) && isEmpty(row.assigned_to))
         warnings.push({ code: 'UNKNOWN_ASSIGNEE', message: 'Assignee not found', entityType: 'task', csvRow: row.__csv_row });
     return warnings;
 }
@@ -139,7 +148,7 @@ function sqlDate(val) {
 }
 async function upsertEpics(ds, projectId, rows) {
     for (const r of rows) {
-        if (!r.id || !r.ref)
+        if (isEmpty(r.id) || isEmpty(r.ref))
             continue;
         await ds.query(`INSERT INTO epics(taiga_id, project_id, ref, subject, status, epics_order, plan_start_date, start_date, finish_date)
 			 VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
@@ -148,7 +157,7 @@ async function upsertEpics(ds, projectId, rows) {
 }
 async function upsertStories(ds, projectId, rows) {
     for (const r of rows) {
-        if (!r.id || !r.ref)
+        if (isEmpty(r.id) || isEmpty(r.ref))
             continue;
         await ds.query(`INSERT INTO userstories(taiga_id, project_id, ref, subject, status, sprint_order, plan_start_date, start_date, finish_date)
 			 VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
@@ -157,7 +166,7 @@ async function upsertStories(ds, projectId, rows) {
 }
 async function upsertTasks(ds, projectId, rows) {
     for (const r of rows) {
-        if (!r.id || !r.ref)
+        if (isEmpty(r.id) || isEmpty(r.ref))
             continue;
         await ds.query(`INSERT INTO tasks(taiga_id, project_id, ref, subject, user_story_ref, status, us_order, estimated_hours_min, estimated_hours_max, plan_start_date, start_date, finish_date)
 			 VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
@@ -165,11 +174,13 @@ async function upsertTasks(ds, projectId, rows) {
     }
 }
 async function runSync(options) {
+    // Fast path active only in Jest tests
+    const isFast = process.env.NODE_ENV === 'test' && process.env.SYNC_FAST === '1';
     const { records: epics, source: epicsSource } = await loadCsvRecords(options.epicsCsvUrl, 'epics.csv');
     const { records: stories, source: storiesSource } = await loadCsvRecords(options.userstoriesCsvUrl, 'userstories.csv');
     const { records: tasks, source: tasksSource } = await loadCsvRecords(options.tasksCsvUrl, 'tasks.csv');
-    // Fast path for tests: if env SYNC_FAST=1, skip persistence and return warnings only
-    if (process.env.SYNC_FAST === '1') {
+    // Fast path for tests: if env SYNC_FAST=1, use parsed records but skip persistence and return warnings only
+    if (isFast) {
         const warnings = [];
         for (const e of epics)
             warnings.push(...validateEpic(e));
